@@ -284,6 +284,11 @@ const copy={
       "name": "Jason",
       "title": "Happy Birthday, Brother.",
       "body": "Who would've thought a failed attempt at starting a frat would give me one of my closest friends? At least something good came out of that disaster.\n\nFrom Kleberg for Phi Delt to wearing suits every weekend, we've had our fair share of questionable adventures. I'll never forget you telling that girl her eyes reminded you of the stars in Spanish while she looked completely lost. Hopefully, this Valentine's Day won't need Spanish poetry or emotional support from me. As for the bloody sword incident, some stories are better left untold.\n\nBetween your signature “funny guy, hahaha” and our quick calls turning into two-hour gossip sessions, there's never a dull moment. But you've also been there for me through thick and thin. I appreciate you, brother.\n\nHere's to my future doctor, personal chef, and gossip partner. I hope this next chapter brings you everything you've been working toward.\n\nHappy birthday, crodieeeeeee."
+    },
+    {
+      "name": "Patel",
+      "title": "AYEEE happy bday Mario!!",
+      "body": "I’m so blessed to have you apart of my life. You’re such a caring, and genuine person, and I’m really grateful that I get to call you my friend.\n\nI hope you know you can always be yourself around me (a gay torta pounder). We all support you man ✊. I hope this next year brings you everything you want (just no more drunk McDonald nights after the bars 😭🙏). i love you brother\n\n- Ur favorite wingman"
     }
   ],
   "captions": [
