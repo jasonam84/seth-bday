@@ -49,26 +49,4 @@
   $('previous-message').addEventListener('click', () => { if (index > 0) { index--; showMessage(true); } });
   $('next-message').addEventListener('click', () => { if (index < c.messages.length - 1) { index++; showMessage(true); } });
   showMessage();
-  const video = $('message-video');
-  const fail = () => {
-    text('video-status', 'The message couldn’t load. Check your connection and try again.');
-    $('retry-video').hidden = false;
-  };
-  const play = () => {
-    text('video-status', ''); $('retry-video').hidden = true;
-    const request = video.play();
-    if (request) request.catch(() => {
-      if (video.error) fail();
-      else text('video-status', 'Tap play on the video to start the message.');
-    });
-  };
-  $('play-message').addEventListener('click', () => {
-    $('video-stage').hidden = false;
-    $('play-message').hidden = true;
-    const source = document.createElement('source'); source.src = c.video.src; source.type = c.video.type;
-    video.append(source); video.load(); video.muted = false;
-    play();
-  }, { once: true });
-  video.addEventListener('error', fail, true);
-  $('retry-video').addEventListener('click', () => { video.load(); play(); });
 })();
