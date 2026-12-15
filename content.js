@@ -295,7 +295,7 @@ const copy={
     "the morning after",
     "rare study sighting",
     "frat starter kit",
-    "yes chef",
+    "flick her bean",
     "business casual",
     "reading the fine print",
     "fine dining",
