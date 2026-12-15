@@ -88,3 +88,9 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 @keyframes radar-scan{from{transform:rotate(0);opacity:1}to{transform:rotate(360deg);opacity:.25}}
 @keyframes radar-blip{0%,100%{opacity:0}25%,75%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.radar-hit .radar-sweep,.radar-hit .radar-dot{animation:none}.radar-hit .radar-dot{opacity:1}}
+
+.rainbow-layer{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.rainbow-arc{position:absolute;top:var(--row);left:0;width:clamp(110px,22vw,240px);aspect-ratio:2/1;border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 50% 100%,transparent 0 39%,#9b5de5 40% 47%,#4361ee 48% 55%,#00bbf9 56% 63%,#38b000 64% 71%,#ffea00 72% 79%,#ff9100 80% 87%,#ff3b54 88% 100%);opacity:0;animation:rainbow-cross 1.3s var(--delay) cubic-bezier(.2,.6,.3,1) both}
+.rainbow-arc:nth-child(even){animation-direction:reverse}
+@keyframes rainbow-cross{0%{transform:translateX(-260px) rotate(var(--tilt));opacity:0}12%,80%{opacity:.85}100%{transform:translateX(calc(100vw + 20px)) rotate(var(--tilt));opacity:0}}
+@media(prefers-reduced-motion:reduce){.rainbow-arc{animation:none;left:calc(4% + 3% * var(--unused,0));opacity:.3;width:100px}.rainbow-arc:nth-child(even){left:auto;right:4%}}

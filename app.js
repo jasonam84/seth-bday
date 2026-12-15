@@ -70,8 +70,27 @@
   let questionIndex = 0;
   let mistakes = 0;
   let radarTimer;
+  const rainbowLayer = document.createElement('div');
+  rainbowLayer.className = 'rainbow-layer';
+  rainbowLayer.setAttribute('aria-hidden', 'true');
+  document.body.append(rainbowLayer);
+  let rainbowTimer;
+  const showRainbows = () => {
+    clearTimeout(rainbowTimer);
+    rainbowLayer.replaceChildren();
+    for (let index = 0; index < 7; index++) {
+      const rainbow = document.createElement('span');
+      rainbow.className = 'rainbow-arc';
+      rainbow.style.setProperty('--row', `${8 + index * 13}%`);
+      rainbow.style.setProperty('--delay', `${index * 70}ms`);
+      rainbow.style.setProperty('--tilt', `${index % 2 ? -18 : 18}deg`);
+      rainbowLayer.append(rainbow);
+    }
+    rainbowTimer = setTimeout(() => rainbowLayer.replaceChildren(), 1800);
+  };
   const bumpRadar = () => {
     mistakes++;
+    showRainbows();
     text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
     Array.from($('radar-level').children).forEach((segment, index) => {
       segment.classList.toggle('lit', index < Math.min(mistakes, 6));
@@ -130,7 +149,10 @@
       return;
     }
     questionIndex++;
-    if (questionIndex === questions.length) { openSite(); return; }
+    if (questionIndex === questions.length) {
+      clearTimeout(rainbowTimer); rainbowLayer.replaceChildren();
+      openSite(); return;
+    }
     showQuestion();
     if (input.hidden) choices.querySelector('input')?.focus();
     else input.focus();
