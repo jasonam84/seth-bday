@@ -74,6 +74,16 @@
   rainbowLayer.className = 'rainbow-layer';
   rainbowLayer.setAttribute('aria-hidden', 'true');
   document.body.append(rainbowLayer);
+  const rainbowFlood = document.createElement('div');
+  rainbowFlood.className = 'rainbow-flood'; rainbowFlood.hidden = true;
+  rainbowFlood.setAttribute('aria-hidden', 'true');
+  document.body.append(rainbowFlood);
+  let floodTimer;
+  const showRainbowFlood = () => {
+    clearTimeout(floodTimer);
+    rainbowFlood.hidden = false;
+    floodTimer = setTimeout(() => { rainbowFlood.hidden = true; }, 4800);
+  };
   let rainbowTimer;
   const showRainbows = () => {
     clearTimeout(rainbowTimer);
@@ -92,6 +102,7 @@
   const bumpRadar = () => {
     mistakes++;
     showRainbows();
+    if (mistakes >= 5) showRainbowFlood();
     text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
     const messages = c.entryQuiz.radarMessages || [];
     text('radar-message', messages[Math.min(mistakes, messages.length) - 1] || '');
@@ -154,6 +165,7 @@
     questionIndex++;
     if (questionIndex === questions.length) {
       clearTimeout(rainbowTimer); rainbowLayer.replaceChildren();
+      clearTimeout(floodTimer); rainbowFlood.hidden = true;
       openSite(); return;
     }
     showQuestion();

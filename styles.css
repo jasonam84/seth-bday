@@ -96,3 +96,7 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 @media(prefers-reduced-motion:reduce){.rainbow-emoji{animation:none;left:4%;opacity:.5;font-size:75px}.rainbow-emoji:nth-child(even){left:auto;right:4%}}
 
 .radar-message{font-size:14px;line-height:1.4;color:#ff9bd0;margin-top:8px;max-width:260px}.radar-message:empty{display:none}
+
+.rainbow-flood{position:fixed;inset:0;z-index:19;pointer-events:none;background:linear-gradient(115deg,#ff2459,#ff9500,#ffe600,#12c974,#2379ff,#ab45ed,#ff2459);background-size:350% 350%;opacity:.3;animation:rainbow-wash 4.8s ease-in-out both}
+@keyframes rainbow-wash{0%{background-position:0% 50%;opacity:0}15%{opacity:.35}32%{opacity:.18}49%{opacity:.35}66%{opacity:.18}83%{opacity:.35}100%{background-position:100% 50%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.rainbow-flood{animation:none;opacity:.15}}
