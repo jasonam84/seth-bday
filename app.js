@@ -86,6 +86,8 @@ function setupLetterEnvelope(){
   $('#letter-seal').hidden=true
   $('#letter-reveal').hidden=false
   $('#letters-title').focus({preventScroll:true})
+  const firstLetter=$('#mail').firstElementChild
+  if(firstLetter)firstLetter.click()
   burst(48)
  }
  handle.addEventListener('pointerdown',event=>{
