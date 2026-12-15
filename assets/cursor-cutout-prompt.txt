@@ -1,0 +1,6 @@
+Tool: built-in imagegen.
+Use case: background-extraction.
+Input: Screenshot 2026-12-14 at 23.24.11.png.
+Prompt: Create a clean transparent PNG cutout of this exact man’s head and hair, keeping his face, tongue-out expression, skin texture, lighting and hair unchanged. Keep the visible fingers touching his cheeks and mouth. Remove the car interior, surrounding background, clothing, neck and lower arm beyond the head-and-fingers silhouette. No outline, shadow or text. Tight crop on actual alpha transparency for a small website mouse cursor.
+Full-size cutout: assets/cursor-cutout.png
+Cursor: assets/cursor.png (64 pixels tall, alpha preserved).
