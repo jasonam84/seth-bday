@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For you</title><meta name="description" content="A little something for you."><meta property="og:title" content="For you"><meta property="og:description" content="A little something for you."><meta property="og:type" content="website"><meta name="theme-color" content="#fff9ec">
-<link rel="stylesheet" href="styles.css?v=zip-letters-1">
-<script defer src="content.js?v=real-letters-1"></script><script defer src="app.js?v=real-letters-1"></script></head>
+<link rel="stylesheet" href="styles.css?v=simple-letters-1">
+<script defer src="content.js?v=real-letters-1"></script><script defer src="app.js?v=simple-letters-1"></script></head>
 <body>
 <section id="gate" aria-label="Birthday entry quiz">
 <div class="bands" aria-hidden="true"></div>
@@ -54,8 +54,16 @@
   </div>
 </div>
 <div id="letter-reveal" hidden>
-  <h2 id="letters-title" tabindex="-1">Love letters</h2>
-  <div class="note"><img data-src="assets/photos/IMG_9606.jpg" alt="Friends together at a birthday celebration" width="1050" height="1400"><div><div id="mail"></div></div></div>
+  <article class="personal-letter">
+    <p id="letter-from"></p>
+    <h2 id="letters-title" tabindex="-1"></h2>
+    <div id="letter-body"></div>
+    <div class="letter-controls">
+      <button id="letter-back" type="button" hidden>← Back</button>
+      <span id="letter-position" aria-live="polite"></span>
+      <button id="letter-next" type="button">Next →</button>
+    </div>
+  </article>
 </div>
 </section>
 <footer><button class="pill" id="party">One more birthday wish</button></footer>

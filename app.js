@@ -52,22 +52,26 @@ panel.ontouchend=e=>{
  let dx=e.changedTouches[0].clientX-x0
  if($('#prev')&&Math.abs(dx)>65)show(current-Math.sign(dx))
 }
-function renderLetters(){
- const picture=$('#letter-reveal img')
- picture.src=picture.dataset.src
-messages.forEach((m,i)=>{
- const b=document.createElement('button')
- b.className='pill';b.textContent='✉  From '+escapeText(m.name)
- b.onclick=()=>{
- openPanel('<b>From '+escapeText(m.name)+'</b><h2 id="title">'+escapeText(m.title)+'</h2><p class="letter"></p><div class="controls"><button>Read '+escapeText(messages[1-i].name)+'’s note</button></div>')
- $('.letter').textContent=m.body
- $('.controls button').onclick=()=>$('#mail').children[1-i].click()
- }
- $('#mail').append(b)
-})
+let letterIndex=0
+function renderLetters(index=0){
+ letterIndex=Math.max(0,Math.min(index,messages.length-1))
+ const message=messages[letterIndex]
+ $('#letter-from').textContent='From '+message.name
+ $('#letters-title').textContent=message.title
+ $('#letter-body').replaceChildren()
+ message.body.split(/\n\s*\n/).forEach(text=>{
+  const paragraph=document.createElement('p')
+  paragraph.textContent=text
+  $('#letter-body').append(paragraph)
+ })
+ $('#letter-position').textContent=(letterIndex+1)+' / '+messages.length
+ $('#letter-back').hidden=letterIndex===0
+ $('#letter-next').hidden=letterIndex===messages.length-1
+ $('#letter-back').onclick=()=>{renderLetters(letterIndex-1);$('#letters-title').focus()}
+ $('#letter-next').onclick=()=>{renderLetters(letterIndex+1);$('#letters-title').focus()}
 }
 
-// Letters and author buttons are populated only after the envelope is unzipped.
+// Unzip once, then read one personal message at a time.
 function setupLetterEnvelope(){
  const track=$('#zip-track'),handle=$('#zip-handle')
  let progress=0,opened=false,drag=null
@@ -85,9 +89,6 @@ function setupLetterEnvelope(){
   $('#letter-seal').hidden=true
   $('#letter-reveal').hidden=false
   $('#letters-title').focus({preventScroll:true})
-  const firstLetter=$('#mail').firstElementChild
-  if(firstLetter)firstLetter.click()
-  burst(48)
  }
  handle.addEventListener('pointerdown',event=>{
   if(opened||event.isPrimary===false||event.button!==0)return

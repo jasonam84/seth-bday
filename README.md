@@ -24,4 +24,4 @@ The first entry question is typed and accepts `milk` after trimming whitespace a
 
 ## Sealed letters
 
-The personal letters are hidden behind a draggable envelope zipper. Drag its handle to the far right to reveal them; releasing early resets the zipper. The navigation does not name the hidden letters. Message text, author buttons and the accompanying photo are populated only after opening. Keyboard users can focus the handle and use the arrow keys, End, Enter or Space. This is a visual surprise, not access control over the static JavaScript source.
+The personal letters are hidden behind a draggable envelope zipper. Drag its handle to the far right to reveal them; releasing early resets the zipper. The navigation does not name the hidden letters. Opening reveals Lillianna’s message directly in the page. Next shows Jason’s message. There is no extra photo, author menu or modal. Message text is populated only after opening. Keyboard users can focus the handle and use the arrow keys, End, Enter or Space. This is a visual surprise, not access control over the static JavaScript source.

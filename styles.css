@@ -45,7 +45,7 @@ footer{padding:50px;background:#ffefac}dialog{border:3px solid;border-radius:18p
 dialog::backdrop{background:#181615ba}body:has(dialog[open]){overflow:hidden}
 #panel{text-align:center;padding:48px 24px 26px}#title{font-size:clamp(30px,5vw,43px);line-height:1.14;margin:12px 0 20px}
 .close{position:absolute;right:9px;top:8px;font-size:27px;background:white;border:2px solid;border-radius:50%;width:38px;height:38px;z-index:1}
-#panel img{max-width:100%;max-height:53dvh;border-radius:8px}#panel .reaction{height:25dvh;width:100%;object-fit:cover}
+#panel img{max-width:100%;max-height:53dvh;width:auto;height:auto;object-fit:contain;border-radius:8px}#panel .reaction{height:25dvh;width:100%;object-fit:cover}
 #panel .caption{font:26px Kalam;text-transform:none;margin:5px}
 .controls{flex-wrap:wrap}.controls button{padding:12px 18px;border:2px solid;border-radius:24px;background:var(--gold);box-shadow:2px 2px}.choices{display:grid}.choices button{background:white}.choices button:hover{background:var(--pink)}
 .letter{text-align:left;white-space:pre-line}.confetti{position:fixed;pointer-events:none;z-index:8;top:0;left:0}
@@ -136,3 +136,12 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 .zip-track.dragging #zip-handle{cursor:grabbing;transition:none}
 #letters-title{outline:none;scroll-margin-top:30px}
 @media(max-width:620px){.sealed-envelope{padding:0 16px 20px}.envelope-front{min-height:175px}.envelope-front span{font-size:32px}}
+
+.personal-letter{max-width:640px;margin:0 auto;text-align:left;background:var(--paper);border:2px solid var(--ink);padding:clamp(22px,5vw,45px)}
+.personal-letter #letter-from{font:14px/1.4 Arial,sans-serif;margin:0 0 16px}
+.personal-letter #letters-title{font:700 clamp(28px,5vw,40px)/1.15 Arial,sans-serif;text-transform:none;letter-spacing:-.035em;text-align:left;margin-bottom:24px}
+#letter-body p{font:16px/1.8 Arial,sans-serif;white-space:pre-line;overflow-wrap:anywhere;margin:0}
+#letter-body p+p{margin-top:20px}
+.letter-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:20px;border-top:1px solid #18161530}
+.letter-controls button{padding:12px 20px;border:2px solid var(--ink);min-height:46px;background:var(--gold);font:700 14px Arial,sans-serif}
+.letter-controls span{font:12px Arial,sans-serif;margin-inline:auto}
