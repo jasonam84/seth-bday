@@ -80,7 +80,8 @@
     rainbowLayer.replaceChildren();
     for (let index = 0; index < 7; index++) {
       const rainbow = document.createElement('span');
-      rainbow.className = 'rainbow-arc';
+      rainbow.className = 'rainbow-emoji';
+      rainbow.textContent = '🌈';
       rainbow.style.setProperty('--row', `${8 + index * 13}%`);
       rainbow.style.setProperty('--delay', `${index * 70}ms`);
       rainbow.style.setProperty('--tilt', `${index % 2 ? -18 : 18}deg`);
