@@ -277,7 +277,7 @@ const copy={
     {
       "name": "Lillianna",
       "title": "Happy Birthday, Seth!!!",
-      "body": "Hope you have a great day! Party hard. Drinks on me next time!\n\nXoxo,\nLillianna\n\nP.S. Just so you know…this is NOT me flirting with you.",
+      "body": "Hope you have a great day! Party hard. Drinks on me next time!\n\nXoxo,\nLillianna\n\nP.S. Just so you know…this is me flirting with you kisses",
       "signature": ""
     },
     {
