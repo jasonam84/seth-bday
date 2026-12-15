@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For you</title><meta name="description" content="A little something for you."><meta property="og:title" content="For you"><meta property="og:description" content="A little something for you."><meta property="og:type" content="website"><meta name="theme-color" content="#fff9ec">
-<link rel="stylesheet" href="styles.css?v=no-music-1">
-<script defer src="content.js?v=milk-photo-1"></script><script defer src="app.js?v=no-music-1"></script></head>
+<link rel="stylesheet" href="styles.css?v=zip-letters-1">
+<script defer src="content.js?v=milk-photo-1"></script><script defer src="app.js?v=zip-letters-1"></script></head>
 <body>
 <section id="gate" aria-label="Birthday entry quiz">
 <div class="bands" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
 </div></section>
 <aside id="reaction" role="status" hidden></aside><div id="surprise" hidden><div class="stripe"></div>
 <header><a class="brand" href="#home"><svg viewBox="0 0 50 50" width="39" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path fill="#ff86bd" d="M6 22H44V44H6Z"/><path fill="white" d="M6 29Q11 34 16 29T26 29T36 29T44 29V20H6Z"/><path d="M2 44H48M15 20V12M25 20V12M35 20V12"/><path fill="#ffda41" d="M15 3q-7 8 0 8q7 0 0-8M25 3q-7 8 0 8q7 0 0-8M35 3q-7 8 0 8q7 0 0-8"/></g></svg>Seth Day</a>
-<nav><button data-quiz>Bonus quiz</button><a href="#album">Photo dump</a><a href="#letters">Love letters</a></nav>
+<nav><button data-quiz>Bonus quiz</button><a href="#album">Photo dump</a></nav>
 </header>
 <main id="home">
 <section class="cover">
@@ -40,7 +40,24 @@
 <div class="ticker"><div>★ &nbsp; FUNNY GUY HAHAHA &nbsp; ✿ &nbsp; HAPPY BIRTHDAY CRODIEEEEEE &nbsp; ♥ &nbsp; WE SUPPORT YOUR GAYNESS, SETH &nbsp; ✿ &nbsp; $700 FOR A BATTERY?! &nbsp; </div></div>
 <section id="album" class="page"><h2>Photo dump</h2><p id="intro"></p>
 <div id="grid"></div><button class="pill" id="more">Show more evidence</button></section>
-<section id="letters" class="page"><h2>Love letters</h2><div class="note"><img src="assets/photos/IMG_9606.jpg" alt="Friends together at a birthday celebration"><div><h3>Hey Seth,</h3><p id="letterCopy"></p><div id="mail"></div></div></div></section>
+<section id="letters" class="page">
+<div id="letter-seal">
+  <h2>One last thing.</h2>
+  <div class="sealed-envelope">
+    <div class="envelope-front"><span>For Seth</span></div>
+    <p id="zip-hint">Drag the zipper to open →</p>
+    <div id="zip-track" class="zip-track">
+      <div class="zip-teeth" aria-hidden="true"></div>
+      <div class="zip-opening" aria-hidden="true"></div>
+      <button id="zip-handle" type="button" role="slider" aria-label="Unzip the envelope" aria-describedby="zip-hint" aria-controls="letter-reveal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Closed" aria-orientation="horizontal"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</div>
+<div id="letter-reveal" hidden>
+  <h2 id="letters-title" tabindex="-1">Love letters</h2>
+  <div class="note"><img data-src="assets/photos/IMG_9606.jpg" alt="Friends together at a birthday celebration" width="1050" height="1400"><div><h3>Hey Seth,</h3><p id="letterCopy"></p><div id="mail"></div></div></div>
+</div>
+</section>
 <footer><button class="pill" id="party">One more birthday wish</button></footer>
 </main>
 </div><dialog id="popup" aria-labelledby="title"><button class="close" aria-label="Close">×</button><div id="panel"></div></dialog>

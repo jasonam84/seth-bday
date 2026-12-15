@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s)
 const {photos,messages,captions,roasts,intro,letterCopy}=copy
 $('#intro').textContent=intro
-$('#letterCopy').textContent=letterCopy
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const popup=$('#popup'), panel=$('#panel')
 function openPanel(html){
@@ -53,6 +52,10 @@ panel.ontouchend=e=>{
  let dx=e.changedTouches[0].clientX-x0
  if($('#prev')&&Math.abs(dx)>65)show(current-Math.sign(dx))
 }
+function renderLetters(){
+ $('#letterCopy').textContent=letterCopy
+ const picture=$('#letter-reveal img')
+ picture.src=picture.dataset.src
 messages.forEach((m,i)=>{
  const b=document.createElement('button')
  b.className='pill';b.textContent='✉  From '+escapeText(m.name)
@@ -63,6 +66,66 @@ messages.forEach((m,i)=>{
  }
  $('#mail').append(b)
 })
+}
+
+// Letters and author buttons are populated only after the envelope is unzipped.
+function setupLetterEnvelope(){
+ const track=$('#zip-track'),handle=$('#zip-handle')
+ let progress=0,opened=false,drag=null
+ const setProgress=value=>{
+  progress=Math.max(0,Math.min(100,value))
+  track.style.setProperty('--unzipped',progress/100)
+  handle.style.left=(track.clientWidth-handle.offsetWidth)*progress/100+'px'
+  handle.setAttribute('aria-valuenow',String(Math.round(progress)))
+  handle.setAttribute('aria-valuetext',progress===0?'Closed':Math.round(progress)+'% unzipped')
+ }
+ const openLetters=()=>{
+  if(opened)return
+  opened=true
+  renderLetters()
+  $('#letter-seal').hidden=true
+  $('#letter-reveal').hidden=false
+  $('#letters-title').focus({preventScroll:true})
+  burst(48)
+ }
+ handle.addEventListener('pointerdown',event=>{
+  if(opened||event.isPrimary===false||event.button!==0)return
+  event.preventDefault()
+  drag={id:event.pointerId,startX:event.clientX,startProgress:progress}
+  handle.setPointerCapture(event.pointerId)
+  track.classList.add('dragging')
+ })
+ handle.addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.id)return
+  const travel=Math.max(1,track.clientWidth-handle.offsetWidth)
+  setProgress(drag.startProgress+(event.clientX-drag.startX)/travel*100)
+ })
+ const finishDrag=(event,cancelled=false)=>{
+  if(!drag||event.pointerId!==drag.id)return
+  const pointerId=drag.id
+  drag=null
+  track.classList.remove('dragging')
+  if(handle.hasPointerCapture(pointerId))handle.releasePointerCapture(pointerId)
+  if(!cancelled&&progress>=95)openLetters()
+  else setProgress(0)
+ }
+ handle.addEventListener('pointerup',event=>finishDrag(event))
+ handle.addEventListener('pointercancel',event=>finishDrag(event,true))
+ handle.addEventListener('lostpointercapture',event=>finishDrag(event,true))
+ handle.addEventListener('keydown',event=>{
+  if(opened)return
+  const adjustments={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}
+  if(event.key in adjustments){event.preventDefault();setProgress(progress+adjustments[event.key])}
+  else if(event.key==='Home'){event.preventDefault();setProgress(0)}
+  else if(['End','Enter',' '].includes(event.key)){event.preventDefault();setProgress(100)}
+  else return
+  if(progress>=100)openLetters()
+ })
+ window.addEventListener('resize',()=>{if(!opened)setProgress(progress)})
+ setProgress(0)
+}
+setupLetterEnvelope()
+
 const questions=[
  ['Seth calls and says “real quick.” How long are you on the phone?',['Three minutes','Two hours','He just needed the Wi-Fi password'],1,23,'The first 45 minutes are just him explaining who everyone is.'],
  ['Seth paid $700 for an oil change and a battery. What else did he get?',['A second car','A catalytic converter','Robbed.'],2,18,'Congratulations to his mechanic on the purchase of this beautiful boat.'],

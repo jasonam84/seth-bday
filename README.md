@@ -21,3 +21,7 @@ Push the root site files and assets to GitHub. For GitHub Pages, select the `mai
 The title and preview metadata are neutral. Public GitHub Pages files and media are accessible to anyone with the URL.
 
 The first entry question is typed and accepts `milk` after trimming whitespace and ignoring capitalization. `entryQuestions` in `content.js` contains all six entry questions. Optional per-question `image` objects accept `src`, `alt`, `width`, and `height`; the attached milk photo is included as `assets/photos/seth-milk.jpg`.
+
+## Sealed letters
+
+The personal letters are hidden behind a draggable envelope zipper. Drag its handle to the far right to reveal them; releasing early resets the zipper. The navigation does not name the hidden letters. Message text, author buttons and the accompanying photo are populated only after opening. Keyboard users can focus the handle and use the arrow keys, End, Enter or Space. This is a visual surprise, not access control over the static JavaScript source.
