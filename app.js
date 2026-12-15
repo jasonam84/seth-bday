@@ -93,6 +93,8 @@
     mistakes++;
     showRainbows();
     text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
+    const messages = c.entryQuiz.radarMessages || [];
+    text('radar-message', messages[Math.min(mistakes, messages.length) - 1] || '');
     Array.from($('radar-level').children).forEach((segment, index) => {
       segment.classList.toggle('lit', index < Math.min(mistakes, 6));
     });

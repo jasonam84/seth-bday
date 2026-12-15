@@ -538,6 +538,13 @@ window.BIRTHDAY = {
           "d"
         ]
       }
+    ],
+    "radarMessages": [
+      "rainbow activity detected.",
+      "the rainbow is getting stronger.",
+      "you’re setting off every sensor.",
+      "rainbow levels critical.",
+      "maximum rainbow mode."
     ]
   }
 };

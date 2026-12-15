@@ -94,3 +94,5 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 .rainbow-emoji:nth-child(even){animation-direction:reverse}
 @keyframes rainbow-cross{0%{transform:translateX(-260px) rotate(var(--tilt));opacity:0}12%,80%{opacity:.85}100%{transform:translateX(calc(100vw + 20px)) rotate(var(--tilt));opacity:0}}
 @media(prefers-reduced-motion:reduce){.rainbow-emoji{animation:none;left:4%;opacity:.5;font-size:75px}.rainbow-emoji:nth-child(even){left:auto;right:4%}}
+
+.radar-message{font-size:14px;line-height:1.4;color:#ff9bd0;margin-top:8px;max-width:260px}.radar-message:empty{display:none}
