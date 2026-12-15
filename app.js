@@ -233,14 +233,6 @@ function cue(name){
   })
  }catch{}
 }
-document.querySelectorAll('.soundControl').forEach(button=>button.onclick=()=>{
- effectsEnabled=!effectsEnabled
- document.querySelectorAll('.soundControl').forEach(control=>{
-  control.textContent=effectsEnabled?'Effects on':'Effects off'
-  control.setAttribute('aria-pressed',String(effectsEnabled))
- })
- if(effectsEnabled)cue('pop')
-})
 document.addEventListener('click',event=>{
  if(event.target.closest('#answers label, #more, nav a, .brand'))cue('tap')
 })
