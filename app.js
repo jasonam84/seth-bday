@@ -285,10 +285,6 @@ check.onsubmit=e=>{
  const item=original[step]
  const answer=String(new FormData(check).get('answer')||'').trim().toLowerCase()
  if(!answer)return
- if(item.id==='milk'&&item.image&&item.answers.includes(answer)){
-  showQuizPrank({...item.image,message:'MILK.',large:true},4200)
-  cue('boom')
- }
  if(!item.answers.includes(answer)){
   misses++
   cue("wrong");rainbows(misses)
@@ -304,7 +300,11 @@ check.onsubmit=e=>{
   check.reset();submit.disabled=true;return
  }
  cue("correct")
- if(item.id!=='milk')stopQuizPrank()
+ stopQuizPrank()
+ if(item.id==='milk'&&item.image){
+  showQuizPrank({...item.image,message:'MILK.',large:true},4200)
+  cue('boom')
+ }
  celebrateAnswer(item.correctMessage,2)
  step++
  if(step===original.length){
