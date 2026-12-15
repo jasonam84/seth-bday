@@ -146,7 +146,7 @@ $('#music').onclick=()=>{
  musicPanel.append(heading,player,link)
 }
 
-const original=[{"prompt":"Does a catalytic converter affect the battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you know how to change the battery as a man?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Are you gay?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you be laughed at for not knowing how to change a car battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"How much does an oil change and battery change cost?","choices":[{"value":"a","label":"A. $200"},{"value":"b","label":"B. $300 MAX"},{"value":"c","label":"C. $700"},{"value":"d","label":"D. You got robbed."}],"answers":["d"]}]
+const original=copy.entryQuestions
 
 let reactionTimer
 function celebrateAnswer(message,level){
@@ -214,27 +214,45 @@ prankMotion.addEventListener('change',()=>{if(prankMotion.matches)stopQuizPrank(
 const check=$('#check'),submit=$('#check button')
 function question(){
  const item=original[step]
- $('#progress').textContent='Question '+(step+1)+' of 5'
+ $('#progress').textContent='Question '+(step+1)+' of '+original.length
  $('#meter').innerHTML=original.map((_,i)=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')
  $('#prompt').textContent=item.prompt
+ const previousPhoto=$('#question-photo')
+ if(previousPhoto)previousPhoto.remove()
+ if(item.image){
+  const picture=document.createElement('img')
+  picture.id='question-photo';picture.src=item.image.src;picture.alt=item.image.alt||''
+  picture.width=item.image.width||600;picture.height=item.image.height||600
+  $('#prompt').after(picture)
+ }
  $('#answers').replaceChildren()
- for(const choice of item.choices){
+ $('#answers').classList.toggle('typed-answer',item.type==='text')
+ if(item.type==='text'){
+  const field=document.createElement('input')
+  field.type='text';field.name='answer';field.required=true;field.id='typedAnswer'
+  field.placeholder=item.placeholder||'';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false
+  field.maxLength=40;field.setAttribute('aria-labelledby','prompt')
+  $('#answers').append(field)
+ }else for(const choice of item.choices){
   const label=document.createElement('label')
   label.innerHTML='<input type="radio" required name="answer" value="'+choice.value+'"><span>'+choice.label+'</span>'
   $('#answers').append(label)
  }
  submit.disabled=true
- submit.textContent=step===4?'Unlock my birthday':'Check answer'
+ submit.textContent=step===original.length-1?'Unlock my birthday':'Check answer'
  if(step)$('#prompt').focus({preventScroll:true})
 }
-check.onchange=()=>{submit.disabled=false;$('#response').textContent=''}
+check.oninput=check.onchange=()=>{submit.disabled=!String(new FormData(check).get('answer')||'').trim();$('#response').textContent=''}
 check.onsubmit=e=>{
  e.preventDefault()
  const response=$('#response')
- if(!original[step].answers.includes(new FormData(check).get('answer'))){
+ const item=original[step]
+ const answer=String(new FormData(check).get('answer')||'').trim().toLowerCase()
+ if(!answer)return
+ if(!item.answers.includes(answer)){
   misses++
   cue("wrong");rainbows(misses)
-  if(step===2){showQuizPrank();cue('boom')}
+  if(item.id==='gay'){showQuizPrank();cue('boom')}
   const level=Math.min(misses,5)
   const signals=['Ping!','Double rainbow','High camp','Parade inbound','MAX PRIDE']
   const jokes=copy.wrongPhrases
@@ -242,12 +260,12 @@ check.onsubmit=e=>{
   $('#reading').textContent=(level*20)+'% · '+signals[level-1]+' · '+misses+(misses===1?' miss':' misses')
   celebrateAnswer(jokes[(misses-1)%jokes.length], level)
   response.textContent='Take another guess, birthday boy.'
-  if(step===2)response.textContent=copy.quizPrank.message
+  if(item.id==='gay')response.textContent=copy.quizPrank.message
   check.reset();submit.disabled=true;return
  }
  cue("correct")
  stopQuizPrank()
- celebrateAnswer(copy.correctPhrases[step],2)
+ celebrateAnswer(item.correctMessage,2)
  step++
  if(step===original.length){
   $('#gate').hidden=true
@@ -256,8 +274,8 @@ check.onsubmit=e=>{
   $('#makeWish').focus({preventScroll:true})
   burst(180)
  }else{
-  response.textContent=step===3?'Loud, proud, and loved by all of us! 🌈':''
-  question();burst(step===3?100:18)
+  response.textContent=item.id==='gay'?'Loud, proud, and loved by all of us! 🌈':''
+  question();burst(item.id==='gay'?100:18)
  }
 }
 question()

@@ -383,5 +383,116 @@ const copy={
   "quizPrank": {
     "src": "assets/photos/quiz-surprise.jpg",
     "message": "Try that again, torta fucker"
-  }
+  },
+  "entryQuestions": [
+    {
+      "id": "milk",
+      "type": "text",
+      "prompt": "What is Seth’s favorite thing to drink?",
+      "placeholder": "_ _ _ _",
+      "answers": [
+        "milk"
+      ],
+      "correctMessage": "Milk. Obviously.",
+      "image": null
+    },
+    {
+      "prompt": "Does a catalytic converter affect the battery?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "answers": [
+        "yes"
+      ],
+      "id": "converter",
+      "correctMessage": "Okay, mechanic!"
+    },
+    {
+      "prompt": "Should you know how to change the battery as a man?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "answers": [
+        "yes"
+      ],
+      "id": "battery",
+      "correctMessage": "Certified battery boy!"
+    },
+    {
+      "prompt": "Are you gay?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "answers": [
+        "yes"
+      ],
+      "id": "gay",
+      "correctMessage": "Gay and correct! We love you, Seth. 🌈"
+    },
+    {
+      "prompt": "Should you be laughed at for not knowing how to change a car battery?",
+      "choices": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "answers": [
+        "yes"
+      ],
+      "id": "battery-roast",
+      "correctMessage": "Funny guy, hahaha."
+    },
+    {
+      "prompt": "How much does an oil change and battery change cost?",
+      "choices": [
+        {
+          "value": "a",
+          "label": "A. $200"
+        },
+        {
+          "value": "b",
+          "label": "B. $300 MAX"
+        },
+        {
+          "value": "c",
+          "label": "C. $700"
+        },
+        {
+          "value": "d",
+          "label": "D. You got robbed."
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "id": "cost",
+      "correctMessage": "Birthday boy cleared for entry!"
+    }
+  ]
 }

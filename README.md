@@ -4,8 +4,8 @@ The main site is the imported Seth-Birthday-Sound version. Open `index.html`, or
 
 ## Customize
 
-- `content.js`: photo list, photo captions, roasts, introductory text, personal messages and quiz reactions.
-- `app.js`: entry questions, bonus quiz, photo dialogs, birthday interactions and synthesized audio.
+- `content.js`: photo list, photo captions, roasts, introductory text, personal messages, entry questions and quiz reactions.
+- `app.js`: entry quiz behavior, bonus quiz, photo dialogs, birthday interactions and synthesized audio.
 - `styles.css`: layout, responsive styles and motion preferences.
 - `assets/photos/`: optimized photos.
 - `assets/Anton.ttf` and `assets/Kalam.ttf`: local fonts with their accompanying license files.
@@ -19,3 +19,5 @@ The imported version includes the entry quiz, photo dump with dialogs, personal 
 Push the root site files and assets to GitHub. For GitHub Pages, select the `main` branch and `/(root)` in Settings → Pages. `.nojekyll` is included. Use the resulting HTTPS URL for the physical card’s QR code. Test the published site and printed QR on a phone before sharing.
 
 The title and preview metadata are neutral. Public GitHub Pages files and media are accessible to anyone with the URL.
+
+The first entry question is typed and accepts `milk` after trimming whitespace and ignoring capitalization. `entryQuestions` in `content.js` contains all six entry questions. Optional per-question `image` objects accept `src`, `alt`, `width`, and `height`; the milk image is not yet available as a local file.

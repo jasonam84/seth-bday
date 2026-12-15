@@ -112,3 +112,9 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 .prank-card img{display:block;width:100%;height:auto}
 .prank-card strong{display:block;padding:8px 2px 3px;font:clamp(15px,3vw,24px)/1.1 Anton,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.quiz-prank{width:110px}.prank-card{box-shadow:none}}
+
+#answers.typed-answer{grid-template-columns:1fr}
+#answers.typed-answer input{position:static;opacity:1;display:block;width:100%;min-height:58px;padding:14px;border:2px solid var(--ink);border-radius:12px;background:white;color:var(--ink);font:700 24px Arial,sans-serif;text-align:center;letter-spacing:.2em}
+#answers.typed-answer input:focus-visible{outline:3px solid #1562e5;outline-offset:3px}
+#answers.typed-answer input::placeholder{letter-spacing:.25em;color:#888}
+#question-photo{display:block;width:min(100%,260px);height:auto;margin:18px auto 0;border-radius:8px}
