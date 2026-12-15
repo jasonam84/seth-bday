@@ -7,7 +7,7 @@ window.BIRTHDAY = {
   "hero": {
     "src": "assets/photos/seth-tongue-out.jpg",
     "alt": "A closeup of Seth sticking his tongue out",
-    "caption": "pleasure man",
+    "caption": "",
     "width": 1237,
     "height": 1400,
     "ratio": "1237 / 1400"
@@ -99,7 +99,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/seth-with-friend.jpg",
           "alt": "Seth and a friend standing together by a bookshelf",
-          "caption": "hard launch?",
+          "caption": "",
           "width": 709,
           "height": 1400,
           "ratio": "709 / 1400"
@@ -107,7 +107,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/seth-suit.jpg",
           "alt": "Seth posing in a suit and striped tie",
-          "caption": "see?",
+          "caption": "",
           "width": 401,
           "height": 1400,
           "ratio": "401 / 1400"
@@ -145,7 +145,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_4297.jpg",
           "alt": "Seth studying the menu at a restaurant",
-          "caption": "big decision.",
+          "caption": "",
           "width": 787,
           "height": 1400,
           "ratio": "787 / 1400"
@@ -153,7 +153,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_3562.jpg",
           "alt": "Seth eating from a foil tray in a car",
-          "caption": "digging deep into our cheese danish",
+          "caption": "",
           "width": 1400,
           "height": 1050,
           "ratio": "1400 / 1050"
@@ -167,7 +167,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_2630.jpg",
           "alt": "Two friends sitting on the floor looking at their phones",
-          "caption": "editing the pics together",
+          "caption": "",
           "width": 1400,
           "height": 1050,
           "ratio": "1400 / 1050"
@@ -182,7 +182,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_3320.jpg",
           "alt": "Seth wearing flowers in his hair with a serious expression",
-          "caption": "leave him alone he’s feeling something",
+          "caption": "",
           "width": 1400,
           "height": 1050,
           "ratio": "1400 / 1050"
@@ -190,7 +190,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_3678.jpg",
           "alt": "Seth concentrating on opening a bottle",
-          "caption": "meanwhile",
+          "caption": "",
           "width": 1400,
           "height": 1050,
           "ratio": "1400 / 1050"
@@ -220,7 +220,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/IMG_7329.jpg",
           "alt": "Seth standing on a stepladder under a ceiling light",
-          "caption": "we have an electrician at home",
+          "caption": "",
           "width": 1400,
           "height": 1050,
           "ratio": "1400 / 1050"
@@ -295,7 +295,7 @@ window.BIRTHDAY = {
         {
           "src": "assets/photos/lp_image.jpg",
           "alt": "Seth grinning with his head resting in his hand",
-          "caption": "the photo he would’ve picked",
+          "caption": "",
           "width": 1400,
           "height": 1400,
           "ratio": "1400 / 1400"
@@ -413,7 +413,7 @@ window.BIRTHDAY = {
   "ending": {
     "src": "assets/photos/IMG_9606.jpg",
     "alt": "Three friends posing together at a birthday celebration",
-    "caption": "would do it all again.",
+    "caption": "",
     "width": 1050,
     "height": 1400,
     "ratio": "1050 / 1400"
