@@ -20,4 +20,4 @@ Push the root site files and assets to GitHub. For GitHub Pages, select the `mai
 
 The title and preview metadata are neutral. Public GitHub Pages files and media are accessible to anyone with the URL.
 
-The first entry question is typed and accepts `milk` after trimming whitespace and ignoring capitalization. `entryQuestions` in `content.js` contains all six entry questions. Optional per-question `image` objects accept `src`, `alt`, `width`, and `height`; the milk image is not yet available as a local file.
+The first entry question is typed and accepts `milk` after trimming whitespace and ignoring capitalization. `entryQuestions` in `content.js` contains all six entry questions. Optional per-question `image` objects accept `src`, `alt`, `width`, and `height`; the attached milk photo is included as `assets/photos/seth-milk.jpg`.

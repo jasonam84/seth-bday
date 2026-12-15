@@ -394,7 +394,12 @@ const copy={
         "milk"
       ],
       "correctMessage": "Milk. Obviously.",
-      "image": null
+      "image": {
+        "src": "assets/photos/seth-milk.jpg",
+        "alt": "Seth drinking milk from a bottle",
+        "width": 1000,
+        "height": 1000
+      }
     },
     {
       "prompt": "Does a catalytic converter affect the battery?",
