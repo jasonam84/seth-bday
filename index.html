@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="A little something for you.">
+  <meta property="og:title" content="For you">
+  <meta property="og:description" content="A little something for you.">
+  <meta property="og:type" content="website">
+  <title>For you</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=background-4">
+  <script src="content.js?v=background-4" defer></script>
+  <script src="app.js?v=background-4" defer></script>
+</head>
+<body>
+  <div class="page-background" aria-hidden="true"><img id="background-image" src="assets/photos/seth-tongue-out.jpg" alt=""></div>
+  <main>
+    <section class="opening" aria-labelledby="birthday-title">
+      <h1 id="birthday-title">torta pounder</h1>
+      <figure><img id="hero-image" alt="" fetchpriority="high"><figcaption id="hero-caption"></figcaption></figure>
+    </section>
+    <section id="gallery" aria-label="Photos and memories"></section>
+    <section class="surprise" aria-labelledby="surprise-title">
+      <h2 id="surprise-title">Before you go, someone wanted to wish you a happy birthday.</h2>
+      <p class="sound-note">Sound on for this one.</p>
+      <button id="play-message" type="button">Play message</button>
+      <div id="video-stage" hidden><video id="message-video" controls playsinline preload="none" aria-label="Birthday message"></video><p id="video-status" role="status"></p><button id="retry-video" type="button" hidden>Try again</button></div>
+    </section>
+    <section class="ending" aria-labelledby="ending-title">
+      <figure><img id="ending-image" alt="" loading="lazy"><figcaption id="ending-caption"></figcaption></figure>
+      <div class="letter">
+        <p id="message-from" class="message-from"></p>
+        <h2 id="ending-title" tabindex="-1"></h2>
+        <div id="personal-message"></div>
+        <p id="signature" class="signature"></p>
+        <nav aria-label="Birthday messages"><button id="previous-message" type="button" aria-controls="personal-message">← Back</button><span id="message-count" role="status" aria-live="polite"></span><button id="next-message" type="button" aria-controls="personal-message">Next →</button></nav>
+      </div>
+    </section>
+  </main>
+  <noscript><p>Please enable JavaScript to open the card.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Keep the camera originals local; publish optimized assets/ copies.
+/*.HEIC
+/*.heic
+/*.JPG
+/*.jpg
+/*.jpeg
+/*.MOV
+/*.mov
+.DS_Store
+
+# Original screenshots; optimized JPEG versions are in assets/photos/.
+/Screenshot *.png

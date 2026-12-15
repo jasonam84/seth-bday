@@ -1,0 +1,55 @@
+@charset "UTF-8";
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{margin:0;background:#f6f5f1;color:#20201e;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#181818 url("assets/photos/seth-tongue-out.jpg") center 65% / cover fixed no-repeat}
+.page-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.page-background img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;background:transparent}
+.page-background::after{content:'';position:absolute;inset:0;background:#0002}
+main{position:relative;z-index:1;background:transparent}
+.opening,.photo-group,.surprise,.ending{background:transparent;padding:20px}
+main{max-width:800px;margin:0 auto;padding:48px 20px 80px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.055em;line-height:1.05;font-weight:700;margin-bottom:30px}
+h2{font-size:clamp(27px,5vw,38px);letter-spacing:-.04em;line-height:1.15;font-weight:600}
+img{display:block;width:100%;height:auto;background:#e8e6e0}
+figure{min-width:0}
+figcaption{font-size:13px;line-height:1.5;color:#676760;margin-top:12px;overflow-wrap:anywhere}
+figcaption:empty{display:none}
+.opening figure{max-width:600px}
+.photo-group{margin-top:65px}
+.photo-note{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.45;margin-bottom:16px;overflow-wrap:anywhere}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;align-items:start}
+.single-photo{max-width:660px}
+.photo-grid figure:last-child:nth-child(odd){grid-column:1/-1;max-width:75%;margin:auto}
+.surprise{margin:80px 0;padding:45px 0;border-block:1px solid #d8d6ce}
+.surprise h2{max-width:590px}
+.sound-note{font-size:13px;color:#676760;margin:20px 0}
+button{font:14px Arial,Helvetica,sans-serif;min-height:46px;padding:12px 20px;border:1px solid #20201e;background:#20201e;color:#fff;cursor:pointer;border-radius:2px}
+button:hover:not(:disabled){background:#45453f}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible,video:focus-visible{outline:3px solid #3d63d3;outline-offset:4px}
+#video-stage{margin-top:24px}
+video{display:block;width:100%;height:auto;max-height:75svh;aspect-ratio:16/9;object-fit:contain;background:#111}
+#video-status{font-size:13px;line-height:1.5;margin-top:14px}
+#retry-video{margin-top:15px}
+.ending>figure{max-width:500px}
+.letter{max-width:620px;margin-top:60px}
+.message-from{font-size:12px;color:#676760;margin-bottom:16px}
+.letter h2{margin-bottom:26px;scroll-margin-top:30px}
+#personal-message p{font-size:16px;line-height:1.85;overflow-wrap:anywhere;white-space:pre-line}
+#personal-message p+p{margin-top:22px}
+.signature{font:16px/1.85 Arial,Helvetica,sans-serif;margin-top:28px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid #d8d6ce}
+nav span{font-size:12px;color:#676760;white-space:nowrap}
+[hidden]{display:none!important}
+noscript{padding:20px}
+@media(min-width:760px){main{padding:75px 30px 100px}.photo-group{margin-top:90px}.photo-grid{gap:24px}.surprise{margin-block:100px}}
+
+/* Text sits directly over the photograph. */
+body{color:#fff}
+h1,h2,.photo-note,#personal-message,.signature{ text-shadow:0 1px 4px #000,0 2px 12px #0009}
+figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #000}
+.surprise,nav{border-color:#ffffff50}
+
+.letter,.letter h2,.letter p,.letter button,.letter span{font-family:Arial,Helvetica,sans-serif;font-style:normal}
