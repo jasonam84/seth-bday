@@ -9,7 +9,7 @@ nav{gap:36px}nav>*:hover{text-decoration:underline 3px var(--pink);text-underlin
 .pill{border:2px solid;border-radius:50px;background:white;padding:12px 22px;box-shadow:3px 3px var(--ink);transition:.2s}
 .pill:hover,.controls button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px var(--ink)}
 .pill:active{transform:translate(2px,2px);box-shadow:none}
-#music{font-size:14px;min-width:137px;padding:10px}#music[aria-expanded=true]{background:#b3eca6}
+
 .cover,#letters{background-image:linear-gradient(#629ad62b 1px,transparent 1px),linear-gradient(90deg,#629ad62b 1px,transparent 1px);background-size:32px 32px}
 .cover{overflow:hidden;display:grid;place-items:center;min-height:calc(100svh - 138px)}
 .stage{width:min(100%,155vh,1550px);aspect-ratio:1.95;position:relative;container-type:inline-size;margin:2.6vw auto}
@@ -50,7 +50,7 @@ dialog::backdrop{background:#181615ba}body:has(dialog[open]){overflow:hidden}
 .controls{flex-wrap:wrap}.controls button{padding:12px 18px;border:2px solid;border-radius:24px;background:var(--gold);box-shadow:2px 2px}.choices{display:grid}.choices button{background:white}.choices button:hover{background:var(--pink)}
 .letter{text-align:left;white-space:pre-line}.confetti{position:fixed;pointer-events:none;z-index:8;top:0;left:0}
 @media(max-width:760px){
-header{height:97px;flex-wrap:wrap;padding:8px 5%;gap:0}.brand{font-size:25px}.brand svg{width:31px}nav{order:3;width:100%;font-size:14px;gap:8vw}#music{padding:7px;min-width:115px}
+header{height:97px;flex-wrap:wrap;padding:8px 5%;gap:0}.brand{font-size:25px}.brand svg{width:31px}nav{order:3;width:100%;font-size:14px;gap:8vw}
 .stage{aspect-ratio: .67;margin:6vw auto}.cover{min-height:calc(100svh - 143px)}
 h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shadow:.8cqw .9cqw var(--ink)}
 .main{margin-top:5cqw;font-size:4.3cqw}
@@ -97,12 +97,12 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 .dial{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;max-width:230px;margin:0 auto 20px;background:#191522;color:white;border:2px solid #171321;border-radius:12px;padding:9px 15px;text-align:left}.dial strong{text-transform:uppercase;font:18px Anton;letter-spacing:.06em}.spectrum{height:12px;background:#494451;border-radius:8px;overflow:hidden}.spectrum i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff535d,#ff9638,#ffdc40,#50cf87,#5096ff,#bb85ff);transition:width .4s}.dial small{grid-column:1/-1;text-align:center;font-weight:bold;color:#ffe4f3}
 #reaction{position:fixed;z-index:10;inset:12px 0 auto;margin:auto;width:max-content;max-width:94vw;text-align:center;background:#fff8ef;color:#171320;border:3px solid;border-radius:15px;border-bottom:8px solid #ff83b9;box-shadow:4px 5px #171320;padding:10px 20px;font:clamp(21px,4vw,36px)/1.18 Anton;pointer-events:none;text-wrap:balance;filter:drop-shadow(0 0 calc(var(--level)*2px) #ff9cee)}
 .rainShower{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.rainShower span{position:absolute}.soundControl{background:#fff9ed;border:2px solid;border-radius:20px;padding:6px 12px;font-size:14px}.pass>.soundControl{margin-bottom:12px}.soundControl[aria-pressed=false]{background:#eee}
-@media(max-width:760px){header>.soundControl{margin-left:auto;margin-right:8px}header #music{min-width:86px}}
+@media(max-width:760px){header>.soundControl{margin-left:auto;margin-right:8px}}
 
-.music-panel{position:fixed;bottom:16px;right:16px;z-index:7;width:min(360px,calc(100vw - 32px));background:var(--paper);border:2px solid var(--ink);padding:12px;box-shadow:3px 4px var(--ink)}
-.music-panel p{font-size:14px;line-height:1.4;font-weight:bold;margin:0 0 10px}
-.music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
-.music-panel>a{display:inline-block;font-size:12px;margin-top:10px;min-height:28px;line-height:28px}
+
+
+
+
 
 /* Click/tap sticker, with the normal system cursor. */
 .click-sticker{position:fixed;width:96px;height:auto;z-index:2147483647;pointer-events:none!important;user-select:none;-webkit-user-select:none;background:transparent;filter:drop-shadow(0 3px 3px #0003)}

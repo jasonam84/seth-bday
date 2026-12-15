@@ -375,11 +375,6 @@ const copy={
     "Funny guy, hahaha.",
     "Birthday boy cleared for entry!"
   ],
-  "music": {
-    "title": "Don’t Know Why",
-    "artist": "Norah Jones",
-    "youtubeId": "GtOcxj3NDBI"
-  },
   "quizPrank": {
     "src": "assets/photos/quiz-surprise.jpg",
     "message": "Try that again, torta fucker"

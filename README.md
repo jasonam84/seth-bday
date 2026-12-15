@@ -10,7 +10,7 @@ The main site is the imported Seth-Birthday-Sound version. Open `index.html`, or
 - `assets/photos/`: optimized photos.
 - `assets/Anton.ttf` and `assets/Kalam.ttf`: local fonts with their accompanying license files.
 
-Sound effects are synthesized in the browser after interaction. Music opens the official YouTube recording of Norah Jones’s “Don’t Know Why” in a visible player; its iframe is created only after pressing Music. Closing it stops playback. Some browsers require tapping Play in the player. The track is configured under `music` in `content.js`. Effects and music have separate controls. The entry quiz requires every correct answer before revealing the main page; it is a playful gate rather than secure access control.
+Sound effects are synthesized in the browser after interaction. Music has been removed. The entry quiz requires every correct answer before revealing the main page; it is a playful gate rather than secure access control.
 
 The imported version includes the entry quiz, photo dump with dialogs, personal letters, bonus quiz and birthday-wish interaction. The original download is retained locally in `Seth-Birthday-Sound/`, which is excluded from Git. Earlier versions are preserved in Git history.
 
