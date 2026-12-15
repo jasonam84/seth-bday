@@ -162,20 +162,20 @@ function celebrateAnswer(message,level){
  reactionTimer=setTimeout(()=>{banner.hidden=true},2200)
 }
 let step=0,misses=0
-let quizPrank=null,prankFrame=0,prankTimer
+let quizPrank=null,prankFrame=0,prankTimer,prankExpiry
 const prankMotion=matchMedia('(prefers-reduced-motion:reduce)')
 function stopQuizPrank(){
- cancelAnimationFrame(prankFrame);clearTimeout(prankTimer)
+ cancelAnimationFrame(prankFrame);clearTimeout(prankTimer);clearTimeout(prankExpiry)
  if(quizPrank)quizPrank.remove()
  quizPrank=null
 }
-function showQuizPrank(){
+function showQuizPrank(config=copy.quizPrank,lifetime=0){
  stopQuizPrank()
  const prank=document.createElement('div')
- prank.className='quiz-prank';prank.setAttribute('aria-hidden','true')
+ prank.className='quiz-prank'+(config.large?' quiz-prank-large':'');prank.setAttribute('aria-hidden','true')
  const card=document.createElement('div');card.className='prank-card'
  const picture=document.createElement('img')
- picture.alt='';picture.width=700;picture.height=604
+ picture.alt='';picture.width=config.width||700;picture.height=config.height||604
  const caption=document.createElement('strong');caption.textContent='BOOM.'
  card.append(picture,caption);prank.append(card)
  quizPrank=prank
@@ -205,10 +205,11 @@ function showQuizPrank(){
    {transform:'scale(1.18) rotate(7deg)',opacity:1,offset:.6},
    {transform:'scale(1) rotate(0)',opacity:1}
   ],{duration:500,easing:'ease-out'})
-  prankTimer=setTimeout(()=>{caption.textContent=copy.quizPrank.message},850)
+  prankTimer=setTimeout(()=>{caption.textContent=config.message},850)
+  if(lifetime)prankExpiry=setTimeout(stopQuizPrank,lifetime)
  }
- picture.onerror=stopQuizPrank
- picture.src=copy.quizPrank.src
+ picture.onerror=()=>{if(quizPrank===prank)stopQuizPrank()}
+ picture.src=config.src
 }
 prankMotion.addEventListener('change',()=>{if(prankMotion.matches)stopQuizPrank()})
 const check=$('#check'),submit=$('#check button')
@@ -217,14 +218,6 @@ function question(){
  $('#progress').textContent='Question '+(step+1)+' of '+original.length
  $('#meter').innerHTML=original.map((_,i)=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')
  $('#prompt').textContent=item.prompt
- const previousPhoto=$('#question-photo')
- if(previousPhoto)previousPhoto.remove()
- if(item.image){
-  const picture=document.createElement('img')
-  picture.id='question-photo';picture.src=item.image.src;picture.alt=item.image.alt||''
-  picture.width=item.image.width||600;picture.height=item.image.height||600
-  $('#prompt').after(picture)
- }
  $('#answers').replaceChildren()
  $('#answers').classList.toggle('typed-answer',item.type==='text')
  if(item.type==='text'){
@@ -249,6 +242,10 @@ check.onsubmit=e=>{
  const item=original[step]
  const answer=String(new FormData(check).get('answer')||'').trim().toLowerCase()
  if(!answer)return
+ if(item.id==='milk'&&item.image){
+  showQuizPrank({...item.image,message:'MILK.',large:true},4200)
+  cue('boom')
+ }
  if(!item.answers.includes(answer)){
   misses++
   cue("wrong");rainbows(misses)
@@ -264,7 +261,7 @@ check.onsubmit=e=>{
   check.reset();submit.disabled=true;return
  }
  cue("correct")
- stopQuizPrank()
+ if(item.id!=='milk')stopQuizPrank()
  celebrateAnswer(item.correctMessage,2)
  step++
  if(step===original.length){
