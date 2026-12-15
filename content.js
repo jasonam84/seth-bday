@@ -374,5 +374,10 @@ const copy={
     "Gay and correct! We love you, Seth. 🌈",
     "Funny guy, hahaha.",
     "Birthday boy cleared for entry!"
-  ]
+  ],
+  "music": {
+    "title": "Don’t Know Why",
+    "artist": "Norah Jones",
+    "youtubeId": "GtOcxj3NDBI"
+  }
 }

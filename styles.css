@@ -9,7 +9,7 @@ nav{gap:36px}nav>*:hover{text-decoration:underline 3px var(--pink);text-underlin
 .pill{border:2px solid;border-radius:50px;background:white;padding:12px 22px;box-shadow:3px 3px var(--ink);transition:.2s}
 .pill:hover,.controls button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px var(--ink)}
 .pill:active{transform:translate(2px,2px);box-shadow:none}
-#music{font-size:14px;min-width:137px;padding:10px}#music[aria-pressed=true]{background:#b3eca6}
+#music{font-size:14px;min-width:137px;padding:10px}#music[aria-expanded=true]{background:#b3eca6}
 .cover,#letters{background-image:linear-gradient(#629ad62b 1px,transparent 1px),linear-gradient(90deg,#629ad62b 1px,transparent 1px);background-size:32px 32px}
 .cover{overflow:hidden;display:grid;place-items:center;min-height:calc(100svh - 138px)}
 .stage{width:min(100%,155vh,1550px);aspect-ratio:1.95;position:relative;container-type:inline-size;margin:2.6vw auto}
@@ -98,3 +98,8 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 #reaction{position:fixed;z-index:10;inset:12px 0 auto;margin:auto;width:max-content;max-width:94vw;text-align:center;background:#fff8ef;color:#171320;border:3px solid;border-radius:15px;border-bottom:8px solid #ff83b9;box-shadow:4px 5px #171320;padding:10px 20px;font:clamp(21px,4vw,36px)/1.18 Anton;pointer-events:none;text-wrap:balance;filter:drop-shadow(0 0 calc(var(--level)*2px) #ff9cee)}
 .rainShower{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.rainShower span{position:absolute}.soundControl{background:#fff9ed;border:2px solid;border-radius:20px;padding:6px 12px;font-size:14px}.pass>.soundControl{margin-bottom:12px}.soundControl[aria-pressed=false]{background:#eee}
 @media(max-width:760px){header>.soundControl{margin-left:auto;margin-right:8px}header #music{min-width:86px}}
+
+.music-panel{position:fixed;bottom:16px;right:16px;z-index:7;width:min(360px,calc(100vw - 32px));background:var(--paper);border:2px solid var(--ink);padding:12px;box-shadow:3px 4px var(--ink)}
+.music-panel p{font-size:14px;line-height:1.4;font-weight:bold;margin:0 0 10px}
+.music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+.music-panel>a{display:inline-block;font-size:12px;margin-top:10px;min-height:28px;line-height:28px}

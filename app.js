@@ -124,24 +124,26 @@ function burst(count=145){
  el.animate(reduced?[{opacity:1},{opacity:0}]:[{transform:'translateY(-25px)'},{transform:'translate('+ (Math.random()*240-120)+'px,105vh) rotate(730deg)'}],{duration:reduced?800:1200+Math.random()*1300,delay:Math.random()*300,fill:'both'}).onfinish=()=>el.remove()
  }
 }
-let audio,timer
-const song=[0,0,2,0,5,4,0,0,2,0,7,5,0,0,12,9,5,4,2,10,10,9,5,7,5]
-function tune(){
- let time=audio.currentTime
- song.forEach((v,i)=>{
- const osc=audio.createOscillator(),g=audio.createGain()
- osc.type='triangle';osc.frequency.value=261.63*2**(v/12)
- g.gain.setValueAtTime(.001,time);g.gain.exponentialRampToValueAtTime(.16,time+.015);g.gain.exponentialRampToValueAtTime(.001,time+.44)
- osc.connect(g).connect(audio.destination);osc.start(time);osc.stop(time+.45)
- time+=[0,6,12,19].includes(i)?.28:[1,7,13,20].includes(i)?.14:[5,11,18,24].includes(i)?.84:.42
- })
- timer=setTimeout(tune,(time-audio.currentTime+1)*1000)
-}
+const musicPanel=$('#music-panel')
 $('#music').onclick=()=>{
- if(audio){clearTimeout(timer);audio.close();audio=null}
- else{audio=new AudioContext();audio.resume();tune()}
- $('#music').textContent='♫  Music '+(audio?'on':'off')
- $('#music').setAttribute('aria-pressed',!!audio)
+ const opening=musicPanel.hidden
+ musicPanel.replaceChildren()
+ musicPanel.hidden=!opening
+ $('#music').textContent=opening?'♫  Close music':'♫  Music'
+ $('#music').setAttribute('aria-expanded',String(opening))
+ if(!opening)return
+ const heading=document.createElement('p')
+ heading.textContent=copy.music.title+' · '+copy.music.artist
+ const player=document.createElement('iframe')
+ player.title=copy.music.title+' by '+copy.music.artist
+ player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(copy.music.youtubeId)+'?autoplay=1&playsinline=1&loop=1&playlist='+encodeURIComponent(copy.music.youtubeId)
+ player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+ player.allowFullscreen=true
+ player.referrerPolicy='strict-origin-when-cross-origin'
+ const link=document.createElement('a')
+ link.href='https://www.youtube.com/watch?v='+encodeURIComponent(copy.music.youtubeId)
+ link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open song ↗'
+ musicPanel.append(heading,player,link)
 }
 
 const original=[{"prompt":"Does a catalytic converter affect the battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you know how to change the battery as a man?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Are you gay?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you be laughed at for not knowing how to change a car battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"How much does an oil change and battery change cost?","choices":[{"value":"a","label":"A. $200"},{"value":"b","label":"B. $300 MAX"},{"value":"c","label":"C. $700"},{"value":"d","label":"D. You got robbed."}],"answers":["d"]}]
