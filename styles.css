@@ -97,6 +97,10 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 
 .radar-message{font-size:14px;line-height:1.4;color:#ff9bd0;margin-top:8px;max-width:260px}.radar-message:empty{display:none}
 
-.rainbow-flood{position:fixed;inset:0;z-index:19;pointer-events:none;background:linear-gradient(115deg,#ff2459,#ff9500,#ffe600,#12c974,#2379ff,#ab45ed,#ff2459);background-size:350% 350%;opacity:.3;animation:rainbow-wash 4.8s ease-in-out both}
+.rainbow-flood{position:fixed;inset:0;z-index:19;pointer-events:none;background:linear-gradient(115deg,#ff2459,#ff9500,#ffe600,#12c974,#2379ff,#ab45ed,#ff2459);background-size:350% 350%;opacity:.3;animation:rainbow-wash 4.8s ease-in-out infinite}
 @keyframes rainbow-wash{0%{background-position:0% 50%;opacity:0}15%{opacity:.35}32%{opacity:.18}49%{opacity:.35}66%{opacity:.18}83%{opacity:.35}100%{background-position:100% 50%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.rainbow-flood{animation:none;opacity:.15}}
+
+.entry-quiz:has(.rainbow-alert:not([hidden])){align-content:center;gap:28px}
+.rainbow-alert{position:relative;z-index:21;max-width:100%;font-size:clamp(35px,9vw,100px);line-height:.9;letter-spacing:-.06em;font-weight:900;text-align:center;color:white;text-shadow:2px 3px 0 #000;pointer-events:none}
+.rainbow-persistent .rainbow-emoji{animation-iteration-count:infinite;animation-duration:2.6s}

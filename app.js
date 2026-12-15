@@ -78,11 +78,10 @@
   rainbowFlood.className = 'rainbow-flood'; rainbowFlood.hidden = true;
   rainbowFlood.setAttribute('aria-hidden', 'true');
   document.body.append(rainbowFlood);
-  let floodTimer;
   const showRainbowFlood = () => {
-    clearTimeout(floodTimer);
     rainbowFlood.hidden = false;
-    floodTimer = setTimeout(() => { rainbowFlood.hidden = true; }, 4800);
+    $('rainbow-alert').hidden = false;
+    rainbowLayer.classList.add('rainbow-persistent');
   };
   let rainbowTimer;
   const showRainbows = () => {
@@ -97,7 +96,7 @@
       rainbow.style.setProperty('--tilt', `${index % 2 ? -18 : 18}deg`);
       rainbowLayer.append(rainbow);
     }
-    rainbowTimer = setTimeout(() => rainbowLayer.replaceChildren(), 1800);
+    if (mistakes < 5) rainbowTimer = setTimeout(() => rainbowLayer.replaceChildren(), 1800);
   };
   const bumpRadar = () => {
     mistakes++;
@@ -165,7 +164,8 @@
     questionIndex++;
     if (questionIndex === questions.length) {
       clearTimeout(rainbowTimer); rainbowLayer.replaceChildren();
-      clearTimeout(floodTimer); rainbowFlood.hidden = true;
+      rainbowFlood.hidden = true; $('rainbow-alert').hidden = true;
+      rainbowLayer.classList.remove('rainbow-persistent');
       openSite(); return;
     }
     showQuestion();
