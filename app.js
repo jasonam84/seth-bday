@@ -83,9 +83,7 @@
     $('rainbow-alert').hidden = false;
     rainbowLayer.classList.add('rainbow-persistent');
   };
-  let rainbowTimer;
   const showRainbows = () => {
-    clearTimeout(rainbowTimer);
     rainbowLayer.replaceChildren();
     for (let index = 0; index < 7; index++) {
       const rainbow = document.createElement('span');
@@ -96,12 +94,11 @@
       rainbow.style.setProperty('--tilt', `${index % 2 ? -18 : 18}deg`);
       rainbowLayer.append(rainbow);
     }
-    if (mistakes < 5) rainbowTimer = setTimeout(() => rainbowLayer.replaceChildren(), 1800);
   };
   const bumpRadar = () => {
     mistakes++;
     showRainbows();
-    if (mistakes >= 5) showRainbowFlood();
+    showRainbowFlood();
     text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
     const messages = c.entryQuiz.radarMessages || [];
     text('radar-message', messages[Math.min(mistakes, messages.length) - 1] || '');
@@ -163,7 +160,7 @@
     }
     questionIndex++;
     if (questionIndex === questions.length) {
-      clearTimeout(rainbowTimer); rainbowLayer.replaceChildren();
+      rainbowLayer.replaceChildren();
       rainbowFlood.hidden = true; $('rainbow-alert').hidden = true;
       rainbowLayer.classList.remove('rainbow-persistent');
       openSite(); return;
