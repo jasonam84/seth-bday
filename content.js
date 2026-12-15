@@ -338,6 +338,72 @@ window.BIRTHDAY = {
           "ratio": "1050 / 1400"
         }
       ]
+    },
+    {
+      "layout": "grid",
+      "label": "",
+      "photos": [
+        {
+          "src": "assets/photos/IMG_2747.jpg",
+          "alt": "Seth sitting up in bed",
+          "caption": "",
+          "width": 1400,
+          "height": 1050,
+          "ratio": "1400 / 1050"
+        },
+        {
+          "src": "assets/photos/IMG_2803.jpg",
+          "alt": "Friends standing by weights at the gym",
+          "caption": "",
+          "width": 1400,
+          "height": 1050,
+          "ratio": "1400 / 1050"
+        }
+      ]
+    },
+    {
+      "layout": "grid",
+      "label": "",
+      "photos": [
+        {
+          "src": "assets/photos/IMG_2826.jpg",
+          "alt": "Seth posing by an axe-throwing target",
+          "caption": "",
+          "width": 1400,
+          "height": 1050,
+          "ratio": "1400 / 1050"
+        },
+        {
+          "src": "assets/photos/IMG_3081.jpg",
+          "alt": "Seth sitting on a tree stump looking at his phone",
+          "caption": "",
+          "width": 1400,
+          "height": 1050,
+          "ratio": "1400 / 1050"
+        }
+      ]
+    },
+    {
+      "layout": "grid",
+      "label": "",
+      "photos": [
+        {
+          "src": "assets/photos/IMG_3166.jpg",
+          "alt": "Seth standing beside a stone railing at night",
+          "caption": "",
+          "width": 1400,
+          "height": 1050,
+          "ratio": "1400 / 1050"
+        },
+        {
+          "src": "assets/photos/IMG_3286.jpg",
+          "alt": "Seth posing with his hands behind his head",
+          "caption": "",
+          "width": 646,
+          "height": 1400,
+          "ratio": "646 / 1400"
+        }
+      ]
     }
   ],
   "video": {
