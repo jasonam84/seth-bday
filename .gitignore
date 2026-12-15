@@ -10,3 +10,6 @@
 
 # Original screenshots; optimized JPEG versions are in assets/photos/.
 /Screenshot *.png
+
+# Local copy of the imported source; the active version is at the project root.
+/Seth-Birthday-Sound/

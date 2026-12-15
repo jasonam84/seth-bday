@@ -1,176 +1,268 @@
-(() => {
-  'use strict';
-  const c = window.BIRTHDAY;
-  const $ = id => document.getElementById(id);
-  const text = (id, value) => { $(id).textContent = value || ''; };
-  const photo = (img, data) => {
-    img.src = data.src; img.alt = data.alt || '';
-    img.width = data.width || 900; img.height = data.height || 1125;
-    img.decoding = 'async';
-  };
-  let opened = false;
-  const openSite = () => {
-    if (opened) return;
-    opened = true;
-    document.body.classList.add('site-unlocked');
-    $('entry-quiz').hidden = true;
-    $('site-content').hidden = false;
-    $('page-background').hidden = false;
-  // A real fixed image avoids negative stacking layers and CSS URL resolution.
-  $('background-image').src = c.hero.src;
-  photo($('hero-image'), c.hero); text('hero-caption', c.hero.caption);
-  c.gallery.forEach(group => {
-    // The removed huss section stays removed; keep its settings saved in content.js.
-    if (group.layout === 'clip') return;
-    const block = document.createElement('div');
-    block.className = 'photo-group';
-    if (group.note) {
-      const note = document.createElement('p'); note.className = 'photo-note';
-      note.textContent = group.note; block.append(note);
-    }
-    const images = document.createElement('div');
-    images.className = group.photos.length > 1 ? 'photo-grid' : 'single-photo';
-    group.photos.forEach(data => {
-      const figure = document.createElement('figure');
-      const img = document.createElement('img'); img.loading = 'lazy'; photo(img, data);
-      const caption = document.createElement('figcaption'); caption.textContent = data.caption || '';
-      figure.append(img, caption); images.append(figure);
-    });
-    block.append(images); $('gallery').append(block);
-  });
-  photo($('ending-image'), c.ending); text('ending-caption', c.ending.caption);
-  let index = 0;
-  const showMessage = (navigate = false) => {
-    const message = c.messages[index];
-    text('message-from', `From ${message.name}`);
-    text('ending-title', message.title || c.endingTitle);
-    text('signature', message.signature ?? message.name);
-    $('personal-message').replaceChildren();
-    message.body.split(/\n\s*\n/).forEach(value => {
-      const p = document.createElement('p'); p.textContent = value; $('personal-message').append(p);
-    });
-    text('message-count', `${index + 1} / ${c.messages.length}`);
-    $('previous-message').disabled = index === 0;
-    $('next-message').disabled = index === c.messages.length - 1;
-    if (navigate) $('ending-title').focus();
-  };
-  $('previous-message').addEventListener('click', () => { if (index > 0) { index--; showMessage(true); } });
-  $('next-message').addEventListener('click', () => { if (index < c.messages.length - 1) { index++; showMessage(true); } });
-  showMessage();
-    $('birthday-title').setAttribute('tabindex', '-1');
-    $('birthday-title').focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  };
-  // Cosmetic entry puzzle for a static site, not authentication.
-  const normalize = value => String(value).normalize('NFKD')
-    .replace(/\p{M}/gu, '').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const quiz = c.entryQuiz;
-  const questions = quiz?.questions || [];
-  let questionIndex = 0;
-  let mistakes = 0;
-  let radarTimer;
-  const rainbowLayer = document.createElement('div');
-  rainbowLayer.className = 'rainbow-layer';
-  rainbowLayer.setAttribute('aria-hidden', 'true');
-  document.body.append(rainbowLayer);
-  const rainbowFlood = document.createElement('div');
-  rainbowFlood.className = 'rainbow-flood'; rainbowFlood.hidden = true;
-  rainbowFlood.setAttribute('aria-hidden', 'true');
-  document.body.append(rainbowFlood);
-  const showRainbowFlood = () => {
-    rainbowFlood.hidden = false;
-    $('rainbow-alert').hidden = false;
-    rainbowLayer.classList.add('rainbow-persistent');
-  };
-  let rainbowTimer;
-  const showRainbows = () => {
-    clearTimeout(rainbowTimer);
-    rainbowLayer.replaceChildren();
-    for (let index = 0; index < 7; index++) {
-      const rainbow = document.createElement('span');
-      rainbow.className = 'rainbow-emoji';
-      rainbow.textContent = '🌈';
-      rainbow.style.setProperty('--row', `${8 + index * 13}%`);
-      rainbow.style.setProperty('--delay', `${index * 70}ms`);
-      rainbow.style.setProperty('--tilt', `${index % 2 ? -18 : 18}deg`);
-      rainbowLayer.append(rainbow);
-    }
-    if (mistakes < 2) rainbowTimer = setTimeout(() => rainbowLayer.replaceChildren(), 1800);
-  };
-  const bumpRadar = () => {
-    mistakes++;
-    showRainbows();
-    if (mistakes >= 2) showRainbowFlood();
-    text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
-    const messages = c.entryQuiz.radarMessages || [];
-    text('radar-message', messages[Math.min(mistakes, messages.length) - 1] || '');
-    Array.from($('radar-level').children).forEach((segment, index) => {
-      segment.classList.toggle('lit', index < Math.min(mistakes, 6));
-    });
-    const screen = $('radar-screen');
-    clearTimeout(radarTimer);
-    screen.classList.remove('radar-hit');
-    // Restart the short sweep on every incorrect submission.
-    void screen.offsetWidth;
-    screen.classList.add('radar-hit');
-    radarTimer = setTimeout(() => screen.classList.remove('radar-hit'), 800);
-  };
-  const input = $('quiz-answer');
-  const choices = $('quiz-choices');
-  const submit = $('quiz-submit');
-  const ready = questions.length > 0 && questions.every(question =>
-    question.prompt && Array.isArray(question.answers) && question.answers.some(answer => normalize(answer)));
-  text('quiz-title', quiz?.title || 'Before you get in.');
-  if (!ready) {
-    text('quiz-feedback', 'The entry quiz is being set up.');
-    return;
-  }
-  const showQuestion = () => {
-    text('quiz-progress', `${questionIndex + 1} / ${questions.length}`);
-    text('quiz-question', questions[questionIndex].prompt);
-    text('quiz-feedback', '');
-    const question = questions[questionIndex];
-    const hasChoices = Boolean(question.choices?.length);
-    choices.replaceChildren();
-    choices.hidden = !hasChoices;
-    input.hidden = hasChoices; input.disabled = hasChoices;
-    if (hasChoices) question.choices.forEach(choice => {
-      const label = document.createElement('label');
-      label.className = 'quiz-choice';
-      const radio = document.createElement('input');
-      radio.type = 'radio'; radio.name = 'quiz-choice';
-      radio.value = choice.value; radio.required = true;
-      const caption = document.createElement('span'); caption.textContent = choice.label;
-      label.append(radio, caption); choices.append(label);
-    });
-    input.value = ''; submit.disabled = false;
-    input.removeAttribute('aria-invalid');
-    choices.removeAttribute('aria-invalid');
-  };
-  $('quiz-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const answer = normalize(input.hidden ? choices.querySelector('input:checked')?.value || '' : input.value);
-    if (!answer) return;
-    if (!questions[questionIndex].answers.some(value => normalize(value) === answer)) {
-      bumpRadar();
-      text('quiz-feedback', `${quiz.wrongAnswer || 'Not quite. Try again.'} ${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}.`);
-      if (input.hidden) {
-        choices.setAttribute('aria-invalid', 'true');
-        choices.querySelector('input:checked')?.focus();
-      } else { input.setAttribute('aria-invalid', 'true'); input.select(); }
-      return;
-    }
-    questionIndex++;
-    if (questionIndex === questions.length) {
-      clearTimeout(rainbowTimer); rainbowLayer.replaceChildren();
-      rainbowFlood.hidden = true; $('rainbow-alert').hidden = true;
-      rainbowLayer.classList.remove('rainbow-persistent');
-      openSite(); return;
-    }
-    showQuestion();
-    if (input.hidden) choices.querySelector('input')?.focus();
-    else input.focus();
-  });
-  showQuestion();
-})();
+const $=s=>document.querySelector(s)
+const {photos,messages,captions,roasts,intro,letterCopy}=copy
+$('#intro').textContent=intro
+$('#letterCopy').textContent=letterCopy
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const popup=$('#popup'), panel=$('#panel')
+function openPanel(html){
+ cue("pop")
+ panel.innerHTML=html
+ if(!popup.open)popup.showModal()
+ popup.scrollTop=0
+ const title=$('#title')
+ title.tabIndex=-1;title.focus({preventScroll:true})
+}
+popup.addEventListener('close',()=>cue('close'))
+$('.close').onclick=()=>popup.close()
+popup.onclick=e=>{if(e.target===popup)popup.close()}
+function snap(i,parent,cls=''){
+ const el=document.createElement('button')
+ el.className='snap '+cls
+ el.innerHTML='<img '+(cls?'':'loading="lazy"')+' alt="'+photos[i].alt+'" src="'+photos[i].src+'"><span class="short">'+escapeText(captions[i])+'</span>'
+ el.onclick=()=>show(i)
+ $(parent).append(el)
+}
+;[8,1,13,18].forEach((i,j)=>snap(i,'#snaps','abcd'[j]))
+let shown=0
+function more(){
+ const end=Math.min(photos.length,shown+8)
+ while(shown<end)snap(shown++,'#grid')
+ $('#more').textContent=shown===photos.length?'Show fewer photos':'Show more evidence ('+shown+'/34)'
+}
+more()
+$('#more').onclick=()=>{
+ if(shown===photos.length){shown=0;$('#grid').replaceChildren();$('#album').scrollIntoView()}
+ more()
+}
+let current
+function show(i){
+ current=(i+photos.length)%photos.length
+ const p=photos[current]
+ openPanel('<img src="'+p.src+'" alt="'+p.alt+'"><h2 id="title" class="caption">'+escapeText(captions[current])+'</h2><p>'+escapeText(roasts[current])+'</p><div class="controls"><button id="prev">Prev</button><span>'+(current+1)+' / 34</span><button id="next">Next</button></div>')
+ $('#prev').onclick=()=>show(current-1)
+ $('#next').onclick=()=>show(current+1)
+}
+document.addEventListener('keydown',e=>{
+ if(!popup.open||!$('#prev'))return
+ if(e.key==='ArrowRight')show(current+1)
+ if(e.key==='ArrowLeft')show(current-1)
+})
+let x0
+panel.ontouchstart=e=>x0=e.touches[0].clientX
+panel.ontouchend=e=>{
+ let dx=e.changedTouches[0].clientX-x0
+ if($('#prev')&&Math.abs(dx)>65)show(current-Math.sign(dx))
+}
+messages.forEach((m,i)=>{
+ const b=document.createElement('button')
+ b.className='pill';b.textContent='✉  From '+escapeText(m.name)
+ b.onclick=()=>{
+ openPanel('<b>From '+escapeText(m.name)+'</b><h2 id="title">'+escapeText(m.title)+'</h2><p class="letter"></p><div class="controls"><button>Read '+escapeText(messages[1-i].name)+'’s note</button></div>')
+ $('.letter').textContent=m.body
+ $('.controls button').onclick=()=>$('#mail').children[1-i].click()
+ }
+ $('#mail').append(b)
+})
+const questions=[
+ ['Seth calls and says “real quick.” How long are you on the phone?',['Three minutes','Two hours','He just needed the Wi-Fi password'],1,23,'The first 45 minutes are just him explaining who everyone is.'],
+ ['Seth paid $700 for an oil change and a battery. What else did he get?',['A second car','A catalytic converter','Robbed.'],2,18,'Congratulations to his mechanic on the purchase of this beautiful boat.'],
+ ['What survived the attempt to start a frat?',['A lifelong friendship and too many suits','A functioning frat','The founding budget'],0,20,'The frat folded. Somehow we’re still getting dressed up every weekend.'],
+ ['How does Seth tell someone their eyes remind him of the stars?',['A text','In Spanish, regardless of their Spanish','He maintains mysterious eye contact'],1,13,'“Tus ojos me recuerdan a las estrellas.” Meanwhile she’s waiting for the subtitles.'],
+ ['You just delivered the best joke of your life. Seth says…',['“You should do stand-up.”','“That was incredible.”','“Funny guy, hahaha.”'],2,0,'The highest honor in comedy. Please keep your acceptance speech under two hours.']
+]
+let score=0
+function ask(n){
+ const [q,opts,right,p,r]=questions[n]
+ openPanel('<b>How well do you know Seth? · '+(n+1)+'/5</b><h2 id="title">'+q+'</h2><div class="controls choices"></div>')
+ opts.forEach((o,i)=>{
+ const el=document.createElement('button');el.textContent=o
+ el.onclick=()=>{
+ const win=i===right
+ if(win)score++
+ openPanel('<img class="reaction" src="'+photos[p].src+'" alt="'+photos[p].alt+'"><h2 id="title">'+(win?'Nailed it!':'Be serious 😭')+'</h2><b>'+opts[right]+'</b><p>'+r+'</p><div class="controls"><button>'+(n===4?'Get my results':'Next question')+'</button></div>')
+ $('.controls button').onclick=()=>n===4?results():ask(n+1)
+ cue(win?"correct":"wrong");if(!win)rainbows(n+1)
+ if(win)burst(24)
+ }
+ $('.choices').append(el)
+ })
+}
+function results(){
+ openPanel('<h2 id="title">'+score+'/5 · '+(score===5?'Seth, is that you?':score>2?'Inner circle':'New phone, who dis?')+'</h2><p>'+(score===5?'You know too much. Expect a call. Block off two hours.':score>2?'You’re invited to the next suit weekend.':'Don’t worry. We’ve prepared a 34-photo study guide.')+'</p><div class="controls"><button id="wish">Make a wish</button><button id="retry">Play again</button></div>')
+ $('#wish').onclick=wish;$('#retry').onclick=start;burst()
+}
+function start(){score=0;ask(0);burst(48)}
+document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=start)
+function wish(){
+ openPanel('<h2 id="title">Make a wish, Seth!</h2><button id="cake" style="font-size:100px" aria-label="Blow out the candles">🎂</button><p>Tap the cake to blow out the candles.</p>')
+ $('#cake').onclick=()=>{
+ openPanel('<h2 id="title">We love you, bro.</h2><p>Hope it comes true. Unless you wished for us to delete these photos.</p><div class="controls"><button id="read">Open the birthday card</button><button id="again">More confetti</button></div>')
+ $('#read').onclick=()=>{popup.close();$('#letters').scrollIntoView()}
+ $('#again').onclick=()=>burst();burst()
+ }
+}
+$('#party').onclick=wish
+$('#makeWish').onclick=wish
+const colors=['#ff6879','#ff9d44','#ffdc3e','#70d57c','#65a6ff','#b18aff']
+$('.rainbow').innerHTML=['#161410',...colors,'#161410'].map((c,i)=>{
+ const r=[58,55,48,41,34,27,20,15][i]
+ return '<path d="M'+(62-r)+' 63a'+r+' '+r+' 0 0 1 '+(2*r)+' 0" stroke="'+c+'" stroke-width="'+(i===0||i===7?3:7.5)+'" fill="none"/>'
+}).join('')+'<path d="M3 63H49M75 63H121" stroke="#161410" stroke-width="3"/>'
+$('.ticker').append($('.ticker div').cloneNode(true),$('.ticker div').cloneNode(true))
+;[[2,19,2],[29,3,4],[25,38,0],[36,77,2],[63,76,4],[70,24,0],[94,6,2],[95,81,4],[4,85,0],[67,91,2],[28,62,3],[72,53,2],[57,1,3],[2,58,4],[36,6,5],[82,94,0]].forEach(([x,y,c],i)=>{
+ const star=i%3===0
+ $('#bits').insertAdjacentHTML('beforeend','<svg style="left:'+x+'%;top:'+y+'%;width:'+(star?3.2:1.5)+'%;transform:rotate('+i*37+'deg)" viewBox="0 0 40 40"><path d="'+(star?'M20 2L25 15L38 20L25 25L20 38L15 25L2 20L15 15Z':'M14 2H26V37H14Z')+'" fill="'+colors[c]+'" stroke="#181615" stroke-width="2.5"/></svg>')
+})
+function burst(count=145){
+ cue("sparkle")
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ for(let i=0;i<count;i++){
+ const el=document.createElement('i')
+ el.className='confetti'
+ el.style.cssText='background:'+colors[i%6]+';width:9px;height:16px;left:'+Math.random()*100+'%;top:'+(reduced?Math.random()*100:0)+'%'
+ ;(popup.open?popup:document.body).append(el)
+ el.animate(reduced?[{opacity:1},{opacity:0}]:[{transform:'translateY(-25px)'},{transform:'translate('+ (Math.random()*240-120)+'px,105vh) rotate(730deg)'}],{duration:reduced?800:1200+Math.random()*1300,delay:Math.random()*300,fill:'both'}).onfinish=()=>el.remove()
+ }
+}
+let audio,timer
+const song=[0,0,2,0,5,4,0,0,2,0,7,5,0,0,12,9,5,4,2,10,10,9,5,7,5]
+function tune(){
+ let time=audio.currentTime
+ song.forEach((v,i)=>{
+ const osc=audio.createOscillator(),g=audio.createGain()
+ osc.type='triangle';osc.frequency.value=261.63*2**(v/12)
+ g.gain.setValueAtTime(.001,time);g.gain.exponentialRampToValueAtTime(.16,time+.015);g.gain.exponentialRampToValueAtTime(.001,time+.44)
+ osc.connect(g).connect(audio.destination);osc.start(time);osc.stop(time+.45)
+ time+=[0,6,12,19].includes(i)?.28:[1,7,13,20].includes(i)?.14:[5,11,18,24].includes(i)?.84:.42
+ })
+ timer=setTimeout(tune,(time-audio.currentTime+1)*1000)
+}
+$('#music').onclick=()=>{
+ if(audio){clearTimeout(timer);audio.close();audio=null}
+ else{audio=new AudioContext();audio.resume();tune()}
+ $('#music').textContent='♫  Music '+(audio?'on':'off')
+ $('#music').setAttribute('aria-pressed',!!audio)
+}
+
+const original=[{"prompt":"Does a catalytic converter affect the battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you know how to change the battery as a man?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Are you gay?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"Should you be laughed at for not knowing how to change a car battery?","choices":[{"value":"yes","label":"Yes"},{"value":"no","label":"No"}],"answers":["yes"]},{"prompt":"How much does an oil change and battery change cost?","choices":[{"value":"a","label":"A. $200"},{"value":"b","label":"B. $300 MAX"},{"value":"c","label":"C. $700"},{"value":"d","label":"D. You got robbed."}],"answers":["d"]}]
+
+let reactionTimer
+function celebrateAnswer(message,level){
+ const banner=$('#reaction')
+ clearTimeout(reactionTimer)
+ banner.hidden=false
+ banner.textContent=message
+ banner.style.setProperty('--level',level)
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  banner.animate([{transform:'translateY(-22px) rotate(-3deg) scale(.92)'},{transform:'translateY(0) rotate(1deg) scale(1.04)'},{transform:'none'}],{duration:420})
+ }
+ burst(18+level*24)
+ reactionTimer=setTimeout(()=>{banner.hidden=true},2200)
+}
+let step=0,misses=0
+const check=$('#check'),submit=$('#check button')
+function question(){
+ const item=original[step]
+ $('#progress').textContent='Question '+(step+1)+' of 5'
+ $('#meter').innerHTML=original.map((_,i)=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')
+ $('#prompt').textContent=item.prompt
+ $('#answers').replaceChildren()
+ for(const choice of item.choices){
+  const label=document.createElement('label')
+  label.innerHTML='<input type="radio" required name="answer" value="'+choice.value+'"><span>'+choice.label+'</span>'
+  $('#answers').append(label)
+ }
+ submit.disabled=true
+ submit.textContent=step===4?'Unlock my birthday':'Check answer'
+ if(step)$('#prompt').focus({preventScroll:true})
+}
+check.onchange=()=>{submit.disabled=false;$('#response').textContent=''}
+check.onsubmit=e=>{
+ e.preventDefault()
+ const response=$('#response')
+ if(!original[step].answers.includes(new FormData(check).get('answer'))){
+  misses++
+  cue("wrong");rainbows(misses)
+  const level=Math.min(misses,5)
+  const signals=['Ping!','Double rainbow','High camp','Parade inbound','MAX PRIDE']
+  const jokes=copy.wrongPhrases
+  $('.spectrum i').style.width=(level*20)+'%'
+  $('#reading').textContent=(level*20)+'% · '+signals[level-1]+' · '+misses+(misses===1?' miss':' misses')
+  celebrateAnswer(jokes[(misses-1)%jokes.length], level)
+  response.textContent='Take another guess, birthday boy.'
+  check.reset();submit.disabled=true;return
+ }
+ cue("correct")
+ celebrateAnswer(copy.correctPhrases[step],2)
+ step++
+ if(step===original.length){
+  $('#gate').hidden=true
+  $('#surprise').hidden=false
+  window.scrollTo({top:0,behavior:'instant'})
+  $('#makeWish').focus({preventScroll:true})
+  burst(180)
+ }else{
+  response.textContent=step===3?'Loud, proud, and loved by all of us! 🌈':''
+  question();burst(step===3?100:18)
+ }
+}
+question()
+
+let effectsEnabled=true
+let effectsAudio
+const melodies={correct:[523,659,784],wrong:[220,165,110],pop:[620,940],close:[500,330],sparkle:[1180,1580],tap:[390]}
+function cue(name){
+ if(!effectsEnabled)return
+ const AudioEngine=window.AudioContext||window.webkitAudioContext
+ if(!AudioEngine)return
+ try{
+  effectsAudio??=new AudioEngine()
+  if(effectsAudio.state!=='running')effectsAudio.resume().catch(()=>{})
+  melodies[name].forEach((frequency,index)=>{
+   const oscillator=effectsAudio.createOscillator(),volume=effectsAudio.createGain()
+   const start=effectsAudio.currentTime+index*(name==='wrong'?.115:.075)
+   oscillator.type=name==='wrong'?'triangle':'sine'
+   oscillator.frequency.value=frequency
+   oscillator.connect(volume).connect(effectsAudio.destination)
+   volume.gain.setValueAtTime(.001,start)
+   volume.gain.exponentialRampToValueAtTime(name==='sparkle'?.028:.12,start+.012)
+   volume.gain.exponentialRampToValueAtTime(.001,start+.16)
+   oscillator.start(start);oscillator.stop(start+.17)
+  })
+ }catch{}
+}
+document.querySelectorAll('.soundControl').forEach(button=>button.onclick=()=>{
+ effectsEnabled=!effectsEnabled
+ document.querySelectorAll('.soundControl').forEach(control=>{
+  control.textContent=effectsEnabled?'Effects on':'Effects off'
+  control.setAttribute('aria-pressed',String(effectsEnabled))
+ })
+ if(effectsEnabled)cue('pop')
+})
+document.addEventListener('click',event=>{
+ if(event.target.closest('#answers label, #more, nav a, .brand'))cue('tap')
+})
+function rainbows(misses){
+ const layer=document.createElement('div')
+ layer.className='rainShower'
+ layer.setAttribute('aria-hidden','true')
+ const old=document.querySelector('.rainShower')
+ if(old)old.remove()
+ ;(popup.open?popup:document.body).append(layer)
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const count=16+Math.min(misses,5)*9
+ for(let i=0;i<count;i++){
+  const drop=document.createElement('span')
+  drop.textContent='🌈'
+  drop.style.left=(i%8+Math.random()*.65)*12+'%'
+  drop.style.top=Math.random()*88+'%'
+  drop.style.fontSize=(22+Math.random()*38)+'px'
+  layer.append(drop)
+  drop.animate(reduced?[{opacity:.85},{opacity:0}]:[
+   {transform:'translateY(-24vh) rotate(-30deg) scale(.45)',opacity:0},
+   {opacity:1,offset:.18},
+   {transform:'translate(5vw,32vh) rotate(28deg) scale(1.15)',opacity:0}
+  ],{duration:1300+Math.random()*800,delay:Math.random()*350,fill:'both'})
+ }
+ setTimeout(()=>layer.remove(),2600)
+}

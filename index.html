@@ -1,56 +1,47 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="A little something for you.">
-  <meta property="og:title" content="For you">
-  <meta property="og:description" content="A little something for you.">
-  <meta property="og:type" content="website">
-  <title>For you</title>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=entry-quiz-12">
-  <script src="content.js?v=entry-quiz-12" defer></script>
-  <script src="app.js?v=entry-quiz-12" defer></script>
-</head>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For you</title><meta name="description" content="A little something for you."><meta property="og:title" content="For you"><meta property="og:description" content="A little something for you."><meta property="og:type" content="website"><meta name="theme-color" content="#fff9ec">
+<link rel="stylesheet" href="styles.css?v=sound-version-1">
+<script defer src="content.js?v=sound-version-1"></script><script defer src="app.js?v=sound-version-1"></script></head>
 <body>
-  <section id="entry-quiz" class="entry-quiz" aria-labelledby="quiz-title">
-    <p id="rainbow-alert" class="rainbow-alert" role="status" hidden>We are proud of you being gay.</p>
-    <div class="quiz-card">
-      <div class="quiz-radar">
-        <div id="radar-screen" class="radar-screen" aria-hidden="true"><i class="radar-sweep"></i><i class="radar-dot"></i></div>
-        <div><p class="radar-label">gay radar</p><p id="radar-count" class="radar-count">0 wrong answers</p><p id="radar-message" class="radar-message" role="status" aria-live="polite"></p><div id="radar-level" class="radar-level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      </div>
-      <p id="quiz-progress" class="quiz-progress"></p>
-      <h1 id="quiz-title">Before you get in.</h1>
-      <form id="quiz-form">
-        <p id="quiz-question"></p>
-        <fieldset id="quiz-choices" aria-labelledby="quiz-question" aria-describedby="quiz-feedback" hidden></fieldset>
-        <input id="quiz-answer" aria-labelledby="quiz-question" name="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="quiz-feedback" disabled>
-        <button id="quiz-submit" type="submit" disabled>Check answer</button>
-        <p id="quiz-feedback" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-  <div id="page-background" class="page-background" aria-hidden="true" hidden><img id="background-image" alt=""></div>
-  <main id="site-content" hidden>
-    <section class="opening" aria-labelledby="birthday-title">
-      <h1 id="birthday-title">torta pounder</h1>
-      <figure><img id="hero-image" alt="" fetchpriority="high"><figcaption id="hero-caption"></figcaption></figure>
-    </section>
-    <section id="gallery" aria-label="Photos and memories"></section>
-    <section class="ending" aria-labelledby="ending-title">
-      <figure><img id="ending-image" alt="" loading="lazy"><figcaption id="ending-caption"></figcaption></figure>
-      <div class="letter">
-        <p id="message-from" class="message-from"></p>
-        <h2 id="ending-title" tabindex="-1"></h2>
-        <div id="personal-message"></div>
-        <p id="signature" class="signature"></p>
-        <nav aria-label="Birthday messages"><button id="previous-message" type="button" aria-controls="personal-message">← Back</button><span id="message-count" role="status" aria-live="polite"></span><button id="next-message" type="button" aria-controls="personal-message">Next →</button></nav>
-      </div>
-    </section>
-  </main>
-  <noscript><p>Please enable JavaScript to open the card.</p></noscript>
-</body>
-</html>
+<section id="gate" aria-label="Birthday entry quiz">
+<div class="bands" aria-hidden="true"></div>
+<div class="pass">
+<button class="soundControl" type="button" aria-pressed="true">Effects on</button><div class="tag">★ &nbsp; Birthday security &nbsp; ★</div>
+<h1>Seth <em>only!</em></h1>
+<div class="ticket"><div class="dial"><strong>Gaydar</strong><div class="spectrum" aria-hidden="true"><i></i></div><small id="reading">0% · Standby</small></div>
+<svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="flag" x2="0" y2="1"><stop stop-color="#ff555f" offset="20%"/><stop stop-color="#ff973d" offset="20%"/><stop stop-color="#ff973d" offset="35%"/><stop stop-color="#ffdc45" offset="35%"/><stop stop-color="#ffdc45" offset="50%"/><stop stop-color="#54c685" offset="50%"/><stop stop-color="#54c685" offset="65%"/><stop stop-color="#57aaff" offset="65%"/><stop stop-color="#57aaff" offset="80%"/><stop stop-color="#a879f9" offset="80%"/></linearGradient></defs><path d="M55 102C37 85 4 63 4 34C4 4 40 0 55 24C70 0 106 4 106 34C106 63 73 85 55 102Z" fill="url(#flag)" stroke="#161410" stroke-width="4"/><g stroke="#171513" stroke-linecap="round" fill="none"><path d="M39 37v9M71 37v9" stroke-width="7"/><path d="M36 57Q55 82 74 57" stroke-width="5"/></g></svg>
+<div id="progress"></div><div id="meter" aria-hidden="true"></div>
+<h2 id="prompt" tabindex="-1"></h2>
+<form id="check"><div id="answers"></div><button class="pill" type="submit" disabled>Check answer</button></form>
+<div role="status" id="response"></div>
+</div>
+<div class="support">We support your gayness, Seth! ♡</div>
+</div></section>
+<aside id="reaction" role="status" hidden></aside><div id="surprise" hidden><div class="stripe"></div>
+<header><a class="brand" href="#home"><svg viewBox="0 0 50 50" width="39" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path fill="#ff86bd" d="M6 22H44V44H6Z"/><path fill="white" d="M6 29Q11 34 16 29T26 29T36 29T44 29V20H6Z"/><path d="M2 44H48M15 20V12M25 20V12M35 20V12"/><path fill="#ffda41" d="M15 3q-7 8 0 8q7 0 0-8M25 3q-7 8 0 8q7 0 0-8M35 3q-7 8 0 8q7 0 0-8"/></g></svg>Seth Day</a>
+<nav><button data-quiz>Bonus quiz</button><a href="#album">Photo dump</a><a href="#letters">Love letters</a></nav>
+<button class="soundControl" type="button" aria-pressed="true">Effects on</button><button id="music" class="pill" aria-pressed="false">♫ &nbsp;Music off</button></header>
+<main id="home">
+<section class="cover">
+<div class="stage">
+<div class="center">
+<h1>Happy<br>Birthday<br><span>Seth!</span></h1>
+<button class="pill main" id="makeWish"><svg width="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29L10 9L23 22ZM7 19L13 25M16 10Q21 7 18 2M21 12L28 5M24 17Q27 14 31 16M10 3l1 1M28 23l1 1"/></svg>Make a wish</button></div>
+<div id="snaps"></div>
+<svg class="smile" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffda37" stroke="#111" stroke-width="3"/><ellipse cx="36" cy="38" rx="4.5" ry="11"/><ellipse cx="64" cy="38" rx="4.5" ry="11"/><path d="M21 57Q50 97 79 57M17 60l8-6M75 54l8 6" fill="none" stroke="black" stroke-width="4" stroke-linecap="round"/></svg>
+<svg class="rainbow" viewBox="0 0 124 72" aria-hidden="true"></svg>
+<svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path d="M47 83C32 67-13 25 8 9Q29-7 48 28C76-18 128 11 47 83Z" fill="#ff78b5" stroke="#161410" stroke-width="5"/></svg>
+<svg class="rays" viewBox="0 0 70 60" aria-hidden="true"><path d="M6 35L17 5M22 44L52 15M32 55L65 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/></svg>
+<div id="bits" aria-hidden="true"></div>
+</div>
+</section>
+<div class="ticker"><div>★ &nbsp; FUNNY GUY HAHAHA &nbsp; ✿ &nbsp; HAPPY BIRTHDAY CRODIEEEEEE &nbsp; ♥ &nbsp; WE SUPPORT YOUR GAYNESS, SETH &nbsp; ✿ &nbsp; $700 FOR A BATTERY?! &nbsp; </div></div>
+<section id="album" class="page"><h2>Photo dump</h2><p id="intro"></p>
+<div id="grid"></div><button class="pill" id="more">Show more evidence</button></section>
+<section id="letters" class="page"><h2>Love letters</h2><div class="note"><img src="assets/photos/IMG_9606.jpg" alt="Friends together at a birthday celebration"><div><h3>Hey Seth,</h3><p id="letterCopy"></p><div id="mail"></div></div></div></section>
+<footer><button class="pill" id="party">One more birthday wish</button></footer>
+</main>
+</div><dialog id="popup" aria-labelledby="title"><button class="close" aria-label="Close">×</button><div id="panel"></div></dialog>
+</body></html>

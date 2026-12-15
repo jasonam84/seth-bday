@@ -1,21 +1,21 @@
-# Seth’s birthday page
+# Seth birthday site
 
-A simple mobile-first birthday site in vanilla HTML, CSS and JavaScript. A full-page photo background, clean type, uncropped photos and captions. No decorative effects, rotating banner, top navigation or huss section.
+The main site is the imported Seth-Birthday-Sound version. Open `index.html`, or preview with `python3 -m http.server 8000` and visit `http://localhost:8000`.
 
 ## Customize
 
-Edit `content.js`. `hero` controls the opening photo and caption, `gallery` holds photo groups and notes, and `messages` holds two personal letters: Lillianna first, followed by Jason. The previous effect and huss settings remain saved but are not rendered.
+- `content.js`: photo list, photo captions, roasts, introductory text, personal messages and quiz reactions.
+- `app.js`: entry questions, bonus quiz, photo dialogs, birthday interactions and synthesized audio.
+- `styles.css`: layout, responsive styles and motion preferences.
+- `assets/photos/`: optimized photos.
+- `assets/Anton.ttf` and `assets/Kalam.ttf`: local fonts with their accompanying license files.
 
-Images display at their natural proportions. The tongue-out photo is first and is also the page background. Camera originals are untouched; optimized JPEG copies live in `assets/photos/`.
+Sound effects and the optional birthday melody are synthesized in the browser after interaction. No external audio service is used. Effects and music have separate controls. The entry quiz requires every correct answer before revealing the main page; it is a playful gate rather than secure access control.
 
-The video-message section has been removed. The page goes from the gallery to the personal letters.
+The imported version includes the entry quiz, photo dump with dialogs, personal letters, bonus quiz and birthday-wish interaction. The original download is retained locally in `Seth-Birthday-Sound/`, which is excluded from Git. Earlier versions are preserved in Git history.
 
-## Preview and deploy
+## Deploy
 
-Run `python3 -m http.server 8000` and open `http://localhost:8000`. To publish, upload the site files and `assets/` to a GitHub repository. In Settings → Pages select Deploy from a branch, your main branch, and /(root). Use its HTTPS URL for the QR code and test on a phone before printing. Original camera files are excluded by `.gitignore` when using Git.
+Push the root site files and assets to GitHub. For GitHub Pages, select the `main` branch and `/(root)` in Settings → Pages. `.nojekyll` is included. Use the resulting HTTPS URL for the physical card’s QR code. Test the published site and printed QR on a phone before sharing.
 
-The page title and preview metadata remain neutral. Public GitHub Pages media is accessible to anyone with the URL.
-
-## Entry quiz
-
-The entry gate asks five multiple-choice questions. The first four accept Yes; the final accepts D. Configure `entryQuiz.questions` in `content.js` with entries such as `{ "prompt": "Your question", "choices": [{ "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }], "answers": ["yes"] }`. All questions must be answered correctly. Case, accents and punctuation differences are ignored. Incorrect answers allow retries, and a reload starts again. Media is not requested before unlocking. Empty or invalid question settings keep the gate closed. This is a playful static-site gate; answers exist in the public JavaScript, so it is not access control.
+The title and preview metadata are neutral. Public GitHub Pages files and media are accessible to anyone with the URL.
