@@ -10,13 +10,26 @@
   <meta property="og:type" content="website">
   <title>For you</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=background-5">
-  <script src="content.js?v=new-photos-6" defer></script>
-  <script src="app.js?v=background-5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=entry-quiz-2">
+  <script src="content.js?v=entry-quiz-2" defer></script>
+  <script src="app.js?v=entry-quiz-2" defer></script>
 </head>
 <body>
-  <div class="page-background" aria-hidden="true"><img id="background-image" src="assets/photos/seth-tongue-out.jpg" alt=""></div>
-  <main>
+  <section id="entry-quiz" class="entry-quiz" aria-labelledby="quiz-title">
+    <div class="quiz-card">
+      <p id="quiz-progress" class="quiz-progress"></p>
+      <h1 id="quiz-title">Before you get in.</h1>
+      <form id="quiz-form">
+        <p id="quiz-question"></p>
+        <fieldset id="quiz-choices" aria-labelledby="quiz-question" aria-describedby="quiz-feedback" hidden></fieldset>
+        <input id="quiz-answer" aria-labelledby="quiz-question" name="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="quiz-feedback" disabled>
+        <button id="quiz-submit" type="submit" disabled>Check answer</button>
+        <p id="quiz-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <div id="page-background" class="page-background" aria-hidden="true" hidden><img id="background-image" alt=""></div>
+  <main id="site-content" hidden>
     <section class="opening" aria-labelledby="birthday-title">
       <h1 id="birthday-title">torta pounder</h1>
       <figure><img id="hero-image" alt="" fetchpriority="high"><figcaption id="hero-caption"></figcaption></figure>

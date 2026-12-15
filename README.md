@@ -15,3 +15,7 @@ The video-message section has been removed. The page goes from the gallery to th
 Run `python3 -m http.server 8000` and open `http://localhost:8000`. To publish, upload the site files and `assets/` to a GitHub repository. In Settings → Pages select Deploy from a branch, your main branch, and /(root). Use its HTTPS URL for the QR code and test on a phone before printing. Original camera files are excluded by `.gitignore` when using Git.
 
 The page title and preview metadata remain neutral. Public GitHub Pages media is accessible to anyone with the URL.
+
+## Entry quiz
+
+The entry gate asks five multiple-choice questions. The first four accept Yes; the final accepts D. Configure `entryQuiz.questions` in `content.js` with entries such as `{ "prompt": "Your question", "choices": [{ "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }], "answers": ["yes"] }`. All questions must be answered correctly. Case, accents and punctuation differences are ignored. Incorrect answers allow retries, and a reload starts again. Media is not requested before unlocking. Empty or invalid question settings keep the gate closed. This is a playful static-site gate; answers exist in the public JavaScript, so it is not access control.

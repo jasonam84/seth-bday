@@ -445,5 +445,99 @@ window.BIRTHDAY = {
       "greenScreen": true,
       "source": "https://greenscreenmemes.app/green-screens/56-touchdown-dance"
     }
-  ]
+  ],
+  "entryQuiz": {
+    "title": "Before you get in.",
+    "wrongAnswer": "Not quite. Try again.",
+    "questions": [
+      {
+        "prompt": "Does a catalytic converter affect the battery?",
+        "choices": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "answers": [
+          "yes"
+        ]
+      },
+      {
+        "prompt": "Should you know how to change the battery as a man?",
+        "choices": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "answers": [
+          "yes"
+        ]
+      },
+      {
+        "prompt": "Are you gay?",
+        "choices": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "answers": [
+          "yes"
+        ]
+      },
+      {
+        "prompt": "Should you be laughed at for not knowing how to change a car battery?",
+        "choices": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "answers": [
+          "yes"
+        ]
+      },
+      {
+        "prompt": "How much does an oil change and battery change cost?",
+        "choices": [
+          {
+            "value": "a",
+            "label": "A. $200"
+          },
+          {
+            "value": "b",
+            "label": "B. $300 MAX"
+          },
+          {
+            "value": "c",
+            "label": "C. $700"
+          },
+          {
+            "value": "d",
+            "label": "D. You got robbed."
+          }
+        ],
+        "answers": [
+          "d"
+        ]
+      }
+    ]
+  }
 };

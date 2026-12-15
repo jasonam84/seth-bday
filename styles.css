@@ -2,7 +2,8 @@
 *{box-sizing:border-box}
 :root{color-scheme:light}
 body{margin:0;background:#f6f5f1;color:#20201e;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-body{background:#181818 url("assets/photos/seth-tongue-out.jpg") center 65% / cover fixed no-repeat}
+body{background:#181818}
+body.site-unlocked{background:#181818 url("assets/photos/seth-tongue-out.jpg") center 65% / cover fixed no-repeat}
 .page-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .page-background img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;background:transparent}
 .page-background::after{content:'';position:absolute;inset:0;background:#0002}
@@ -53,3 +54,22 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 .surprise,nav{border-color:#ffffff50}
 
 .letter,.letter h2,.letter p,.letter button,.letter span{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+
+/* No media is requested until the entry answers are correct. */
+.entry-quiz{min-height:100svh;display:grid;place-items:center;padding:28px 24px;background:#181818;color:#fff}
+.quiz-card{width:100%;max-width:440px}
+.quiz-card h1{font-size:clamp(34px,7vw,48px);margin:0 0 32px;text-shadow:none}
+.quiz-progress{font-size:12px;color:#aaa;margin-bottom:18px}
+#quiz-question{display:block;font-size:17px;line-height:1.5;margin-bottom:14px}
+#quiz-answer{display:block;width:100%;font:16px Arial,Helvetica,sans-serif;padding:15px;border:1px solid #777;border-radius:2px;background:#242424;color:white;min-height:50px;margin-bottom:16px}
+#quiz-answer:focus{outline:2px solid #fff;outline-offset:3px}
+#quiz-answer[aria-invalid=true]{border-color:#f99}
+#quiz-submit{background:white;color:#171717;border-color:white;min-width:140px}
+#quiz-submit:hover:not(:disabled){background:#ddd}
+#quiz-feedback{font-size:14px;line-height:1.5;min-height:42px;margin-top:18px;color:#ccc}
+#quiz-choices{margin:0 0 20px;padding:0;border:0;display:grid;gap:10px;min-width:0}
+.quiz-choice{display:flex;align-items:center;gap:12px;min-height:52px;padding:14px 16px;border:1px solid #666;background:#242424;cursor:pointer;font-size:16px;line-height:1.4}
+.quiz-choice:hover{border-color:#ccc}
+.quiz-choice:has(input:checked){border-color:white;background:#383838}
+.quiz-choice input{margin:0;width:18px;height:18px;accent-color:#fff;flex-shrink:0}
+.quiz-choice:focus-within{outline:2px solid white;outline-offset:2px}

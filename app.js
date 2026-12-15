@@ -8,6 +8,14 @@
     img.width = data.width || 900; img.height = data.height || 1125;
     img.decoding = 'async';
   };
+  let opened = false;
+  const openSite = () => {
+    if (opened) return;
+    opened = true;
+    document.body.classList.add('site-unlocked');
+    $('entry-quiz').hidden = true;
+    $('site-content').hidden = false;
+    $('page-background').hidden = false;
   // A real fixed image avoids negative stacking layers and CSS URL resolution.
   $('background-image').src = c.hero.src;
   photo($('hero-image'), c.hero); text('hero-caption', c.hero.caption);
@@ -49,4 +57,66 @@
   $('previous-message').addEventListener('click', () => { if (index > 0) { index--; showMessage(true); } });
   $('next-message').addEventListener('click', () => { if (index < c.messages.length - 1) { index++; showMessage(true); } });
   showMessage();
+    $('birthday-title').setAttribute('tabindex', '-1');
+    $('birthday-title').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+  // Cosmetic entry puzzle for a static site, not authentication.
+  const normalize = value => String(value).normalize('NFKD')
+    .replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const quiz = c.entryQuiz;
+  const questions = quiz?.questions || [];
+  let questionIndex = 0;
+  const input = $('quiz-answer');
+  const choices = $('quiz-choices');
+  const submit = $('quiz-submit');
+  const ready = questions.length > 0 && questions.every(question =>
+    question.prompt && Array.isArray(question.answers) && question.answers.some(answer => normalize(answer)));
+  text('quiz-title', quiz?.title || 'Before you get in.');
+  if (!ready) {
+    text('quiz-feedback', 'The entry quiz is being set up.');
+    return;
+  }
+  const showQuestion = () => {
+    text('quiz-progress', `${questionIndex + 1} / ${questions.length}`);
+    text('quiz-question', questions[questionIndex].prompt);
+    text('quiz-feedback', '');
+    const question = questions[questionIndex];
+    const hasChoices = Boolean(question.choices?.length);
+    choices.replaceChildren();
+    choices.hidden = !hasChoices;
+    input.hidden = hasChoices; input.disabled = hasChoices;
+    if (hasChoices) question.choices.forEach(choice => {
+      const label = document.createElement('label');
+      label.className = 'quiz-choice';
+      const radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'quiz-choice';
+      radio.value = choice.value; radio.required = true;
+      const caption = document.createElement('span'); caption.textContent = choice.label;
+      label.append(radio, caption); choices.append(label);
+    });
+    input.value = ''; submit.disabled = false;
+    input.removeAttribute('aria-invalid');
+    choices.removeAttribute('aria-invalid');
+  };
+  $('quiz-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = normalize(input.hidden ? choices.querySelector('input:checked')?.value || '' : input.value);
+    if (!answer) return;
+    if (!questions[questionIndex].answers.some(value => normalize(value) === answer)) {
+      text('quiz-feedback', quiz.wrongAnswer || 'Not quite. Try again.');
+      if (input.hidden) {
+        choices.setAttribute('aria-invalid', 'true');
+        choices.querySelector('input:checked')?.focus();
+      } else { input.setAttribute('aria-invalid', 'true'); input.select(); }
+      return;
+    }
+    questionIndex++;
+    if (questionIndex === questions.length) { openSite(); return; }
+    showQuestion();
+    if (input.hidden) choices.querySelector('input')?.focus();
+    else input.focus();
+  });
+  showQuestion();
 })();
