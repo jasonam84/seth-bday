@@ -28,7 +28,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "we’re not even there yet."
+      "note": ""
     },
     {
       "layout": "overlap",
@@ -51,7 +51,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "different place. same thing."
+      "note": ""
     },
     {
       "layout": "clip",
@@ -61,7 +61,8 @@ window.BIRTHDAY = {
       "src": "assets/videos/huss.mp4",
       "type": "video/mp4",
       "poster": "assets/photos/IMG_0268.jpg",
-      "photos": []
+      "photos": [],
+      "note": ""
     },
     {
       "layout": "full",
@@ -76,7 +77,7 @@ window.BIRTHDAY = {
           "ratio": "787 / 1400"
         }
       ],
-      "note": "sent from his iPhone"
+      "note": ""
     },
     {
       "layout": "full",
@@ -90,7 +91,8 @@ window.BIRTHDAY = {
           "height": 1400,
           "ratio": "1400 / 1400"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "overlap",
@@ -113,7 +115,7 @@ window.BIRTHDAY = {
           "ratio": "401 / 1400"
         }
       ],
-      "note": "he can be normal"
+      "note": ""
     },
     {
       "layout": "full",
@@ -128,7 +130,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "flicking the bean"
+      "note": ""
     },
     {
       "layout": "grid",
@@ -158,7 +160,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "full",
@@ -173,7 +176,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "who can larp their way on tinder"
+      "note": ""
     },
     {
       "layout": "overlap",
@@ -195,7 +198,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "grid",
@@ -226,7 +230,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "reuse and recycle halloween outfits."
+      "note": ""
     },
     {
       "layout": "full",
@@ -271,7 +275,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "full",
@@ -308,7 +313,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "full",
@@ -323,7 +329,7 @@ window.BIRTHDAY = {
           "ratio": "1400 / 1050"
         }
       ],
-      "note": "anyway. that’s our guy."
+      "note": ""
     },
     {
       "layout": "full",
@@ -337,7 +343,8 @@ window.BIRTHDAY = {
           "height": 1400,
           "ratio": "1050 / 1400"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "grid",
@@ -359,7 +366,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "grid",
@@ -381,7 +389,8 @@ window.BIRTHDAY = {
           "height": 1050,
           "ratio": "1400 / 1050"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "layout": "grid",
@@ -403,7 +412,8 @@ window.BIRTHDAY = {
           "height": 1400,
           "ratio": "646 / 1400"
         }
-      ]
+      ],
+      "note": ""
     }
   ],
   "video": {
