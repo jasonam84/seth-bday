@@ -299,7 +299,7 @@ check.onsubmit=e=>{
   $('.spectrum i').style.width=(level*20)+'%'
   $('#reading').textContent=(level*20)+'% · '+signals[level-1]+' · '+misses+(misses===1?' miss':' misses')
   celebrateAnswer(jokes[(misses-1)%jokes.length], level)
-  response.textContent='Take another guess, birthday boy.'
+  response.textContent='i want NOTHING to do with that 👉 Seth'
   if(item.id==='gay')response.textContent=copy.quizPrank.message
   check.reset();submit.disabled=true;return
  }

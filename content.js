@@ -365,12 +365,7 @@ const copy={
   ],
   "intro": "34 photos. Somehow, these are the ones that made the cut.",
   "wrongPhrases": [
-    "Wrong, you’re gay! 🌈",
-    "Wrong again. The closet has a revolving door.",
-    "Three misses? Someone call the parade marshal.",
-    "Seth, your mechanic just became a Pride sponsor.",
-    "GAYDAR OVERLOAD. Release the glitter!",
-    "The glitter budget is now $700."
+    "i want NOTHING to do with that 👉 Seth"
   ],
   "correctPhrases": [
     "Okay, mechanic!",
