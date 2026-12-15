@@ -285,7 +285,7 @@ check.onsubmit=e=>{
  const item=original[step]
  const answer=String(new FormData(check).get('answer')||'').trim().toLowerCase()
  if(!answer)return
- if(item.id==='milk'&&item.image){
+ if(item.id==='milk'&&item.image&&item.answers.includes(answer)){
   showQuizPrank({...item.image,message:'MILK.',large:true},4200)
   cue('boom')
  }
