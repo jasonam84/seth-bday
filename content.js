@@ -359,7 +359,6 @@ const copy={
     "Our favorite guy. We’d do every ridiculous weekend all over again."
   ],
   "intro": "34 photos. Somehow, these are the ones that made the cut.",
-  "letterCopy": "We went looking for the worst picture of you and ended up talking about how badly we want to relive half these nights.\n\nWe support your gayness, Seth. We love you exactly as you are. Bring your boyfriend to dinner, call us when you like a guy, give us the full two-hour breakdown of what he meant by “hey.” We want to be here for all of it.\n\nThe only thing we will never support is paying $700 for an oil change and a battery.\n\nHappy birthday, crodie. Love, the group chat ♡",
   "wrongPhrases": [
     "Wrong, you’re gay! 🌈",
     "Wrong again. The closet has a revolving door.",

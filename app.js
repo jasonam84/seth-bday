@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s)
-const {photos,messages,captions,roasts,intro,letterCopy}=copy
+const {photos,messages,captions,roasts,intro}=copy
 $('#intro').textContent=intro
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const popup=$('#popup'), panel=$('#panel')
@@ -53,7 +53,6 @@ panel.ontouchend=e=>{
  if($('#prev')&&Math.abs(dx)>65)show(current-Math.sign(dx))
 }
 function renderLetters(){
- $('#letterCopy').textContent=letterCopy
  const picture=$('#letter-reveal img')
  picture.src=picture.dataset.src
 messages.forEach((m,i)=>{
