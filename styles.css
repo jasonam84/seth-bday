@@ -104,7 +104,5 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 .music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
 .music-panel>a{display:inline-block;font-size:12px;margin-top:10px;min-height:28px;line-height:28px}
 
-/* Photo cursor for devices with a mouse; touch interactions stay native. */
-@media(hover:hover) and (pointer:fine){
- html,body,body *{cursor:url("assets/cursor.png?v=cutout-1") 24 30,auto!important}
-}
+/* Click/tap sticker, with the normal system cursor. */
+.click-sticker{position:fixed;width:96px;height:auto;z-index:2147483647;pointer-events:none!important;user-select:none;-webkit-user-select:none;background:transparent;filter:drop-shadow(0 3px 3px #0003)}

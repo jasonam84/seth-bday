@@ -260,3 +260,38 @@ function rainbows(misses){
  }
  setTimeout(()=>layer.remove(),2600)
 }
+
+// Noninteractive stickers do not prevent the original button, link or quiz click.
+let lastStickerAt=-Infinity
+document.addEventListener('click',event=>{
+ if(event.detail===0)return
+ const now=performance.now()
+ if(now-lastStickerAt<60)return // A label may forward the same tap to its input.
+ lastStickerAt=now
+ const sticker=document.createElement('img')
+ sticker.src='assets/click-sticker.png'
+ sticker.alt='';sticker.setAttribute('aria-hidden','true')
+ sticker.className='click-sticker'
+ sticker.width=96;sticker.height=128
+ const width=Math.min(96,window.innerWidth-16)
+ const height=width*1445/1088
+ sticker.style.width=width+'px'
+ sticker.style.left=Math.max(8,Math.min(event.clientX-width/2,window.innerWidth-width-8))+'px'
+ sticker.style.top=Math.max(8,Math.min(event.clientY-height/2,window.innerHeight-height-8))+'px'
+ const parent=popup.open?popup:document.body
+ // Bound the number of simultaneous stickers during rapid clicks.
+ const active=document.querySelectorAll('.click-sticker')
+ if(active.length>=10)active[0].remove()
+ parent.append(sticker)
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ if(sticker.animate&&!reduced){
+  sticker.animate([
+   {transform:'scale(.3) rotate(-12deg)',opacity:0},
+   {transform:'scale(1.15) rotate(6deg)',opacity:1,offset:.17},
+   {transform:'scale(1) rotate(0)',opacity:1,offset:.3},
+   {transform:'scale(1) rotate(0)',opacity:1,offset:.75},
+   {transform:'translateY(-20px) scale(.9)',opacity:0}
+  ],{duration:1050,easing:'ease-out',fill:'both'})
+ }
+ setTimeout(()=>sticker.remove(),reduced?700:1100)
+})
