@@ -382,6 +382,6 @@ const copy={
   },
   "quizPrank": {
     "src": "assets/photos/quiz-surprise.jpg",
-    "message": "Try that again, Seth."
+    "message": "Try that again, torta fucker"
   }
 }
