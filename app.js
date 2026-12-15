@@ -162,6 +162,55 @@ function celebrateAnswer(message,level){
  reactionTimer=setTimeout(()=>{banner.hidden=true},2200)
 }
 let step=0,misses=0
+let quizPrank=null,prankFrame=0,prankTimer
+const prankMotion=matchMedia('(prefers-reduced-motion:reduce)')
+function stopQuizPrank(){
+ cancelAnimationFrame(prankFrame);clearTimeout(prankTimer)
+ if(quizPrank)quizPrank.remove()
+ quizPrank=null
+}
+function showQuizPrank(){
+ stopQuizPrank()
+ const prank=document.createElement('div')
+ prank.className='quiz-prank';prank.setAttribute('aria-hidden','true')
+ const card=document.createElement('div');card.className='prank-card'
+ const picture=document.createElement('img')
+ picture.alt='';picture.width=700;picture.height=604
+ const caption=document.createElement('strong');caption.textContent='BOOM.'
+ card.append(picture,caption);prank.append(card)
+ quizPrank=prank
+ let x=0,y=0,vx=145,vy=110,lastTime=0
+ const tick=time=>{
+  if(quizPrank!==prank)return
+  const maxX=Math.max(8,window.innerWidth-prank.offsetWidth-8)
+  const maxY=Math.max(8,window.innerHeight-prank.offsetHeight-8)
+  const delta=lastTime?Math.min((time-lastTime)/1000,.035):0
+  lastTime=time
+  x+=vx*delta;y+=vy*delta
+  if(x>=maxX){x=maxX;vx=-Math.abs(vx)}
+  if(x<=8){x=8;vx=Math.abs(vx)}
+  if(y>=maxY){y=maxY;vy=-Math.abs(vy)}
+  if(y<=8){y=8;vy=Math.abs(vy)}
+  prank.style.transform=`translate3d(${x}px,${y}px,0)`
+  if(!prankMotion.matches)prankFrame=requestAnimationFrame(tick)
+ }
+ picture.onload=()=>{
+  if(quizPrank!==prank)return
+  document.body.append(prank)
+  x=Math.max(8,(window.innerWidth-prank.offsetWidth)/2)
+  y=prankMotion.matches?12:Math.max(8,(window.innerHeight-prank.offsetHeight)/3)
+  tick(performance.now())
+  if(!prankMotion.matches)card.animate([
+   {transform:'scale(.15) rotate(-18deg)',opacity:0},
+   {transform:'scale(1.18) rotate(7deg)',opacity:1,offset:.6},
+   {transform:'scale(1) rotate(0)',opacity:1}
+  ],{duration:500,easing:'ease-out'})
+  prankTimer=setTimeout(()=>{caption.textContent=copy.quizPrank.message},850)
+ }
+ picture.onerror=stopQuizPrank
+ picture.src=copy.quizPrank.src
+}
+prankMotion.addEventListener('change',()=>{if(prankMotion.matches)stopQuizPrank()})
 const check=$('#check'),submit=$('#check button')
 function question(){
  const item=original[step]
@@ -185,6 +234,7 @@ check.onsubmit=e=>{
  if(!original[step].answers.includes(new FormData(check).get('answer'))){
   misses++
   cue("wrong");rainbows(misses)
+  if(step===2){showQuizPrank();cue('boom')}
   const level=Math.min(misses,5)
   const signals=['Ping!','Double rainbow','High camp','Parade inbound','MAX PRIDE']
   const jokes=copy.wrongPhrases
@@ -192,9 +242,11 @@ check.onsubmit=e=>{
   $('#reading').textContent=(level*20)+'% · '+signals[level-1]+' · '+misses+(misses===1?' miss':' misses')
   celebrateAnswer(jokes[(misses-1)%jokes.length], level)
   response.textContent='Take another guess, birthday boy.'
+  if(step===2)response.textContent=copy.quizPrank.message
   check.reset();submit.disabled=true;return
  }
  cue("correct")
+ stopQuizPrank()
  celebrateAnswer(copy.correctPhrases[step],2)
  step++
  if(step===original.length){
@@ -212,7 +264,7 @@ question()
 
 let effectsEnabled=true
 let effectsAudio
-const melodies={correct:[523,659,784],wrong:[220,165,110],pop:[620,940],close:[500,330],sparkle:[1180,1580],tap:[390]}
+const melodies={correct:[523,659,784],wrong:[220,165,110],boom:[70,45],pop:[620,940],close:[500,330],sparkle:[1180,1580],tap:[390]}
 function cue(name){
  if(!effectsEnabled)return
  const AudioEngine=window.AudioContext||window.webkitAudioContext

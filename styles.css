@@ -106,3 +106,9 @@ h1{font-size:15.5cqw}h1 span{font-size:21cqw;-webkit-text-stroke:.5cqw;text-shad
 
 /* Click/tap sticker, with the normal system cursor. */
 .click-sticker{position:fixed;width:96px;height:auto;z-index:2147483647;pointer-events:none!important;user-select:none;-webkit-user-select:none;background:transparent;filter:drop-shadow(0 3px 3px #0003)}
+
+.quiz-prank{position:fixed;top:0;left:0;width:clamp(120px,26vw,220px);z-index:30;pointer-events:none;user-select:none}
+.prank-card{padding:7px;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 #ff83b9;text-align:center;transform-origin:center}
+.prank-card img{display:block;width:100%;height:auto}
+.prank-card strong{display:block;padding:8px 2px 3px;font:clamp(15px,3vw,24px)/1.1 Anton,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.quiz-prank{width:110px}.prank-card{box-shadow:none}}

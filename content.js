@@ -379,5 +379,9 @@ const copy={
     "title": "Don’t Know Why",
     "artist": "Norah Jones",
     "youtubeId": "GtOcxj3NDBI"
+  },
+  "quizPrank": {
+    "src": "assets/photos/quiz-surprise.jpg",
+    "message": "Try that again, Seth."
   }
 }
