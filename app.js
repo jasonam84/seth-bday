@@ -68,6 +68,22 @@
   const quiz = c.entryQuiz;
   const questions = quiz?.questions || [];
   let questionIndex = 0;
+  let mistakes = 0;
+  let radarTimer;
+  const bumpRadar = () => {
+    mistakes++;
+    text('radar-count', `${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}`);
+    Array.from($('radar-level').children).forEach((segment, index) => {
+      segment.classList.toggle('lit', index < Math.min(mistakes, 6));
+    });
+    const screen = $('radar-screen');
+    clearTimeout(radarTimer);
+    screen.classList.remove('radar-hit');
+    // Restart the short sweep on every incorrect submission.
+    void screen.offsetWidth;
+    screen.classList.add('radar-hit');
+    radarTimer = setTimeout(() => screen.classList.remove('radar-hit'), 800);
+  };
   const input = $('quiz-answer');
   const choices = $('quiz-choices');
   const submit = $('quiz-submit');
@@ -105,7 +121,8 @@
     const answer = normalize(input.hidden ? choices.querySelector('input:checked')?.value || '' : input.value);
     if (!answer) return;
     if (!questions[questionIndex].answers.some(value => normalize(value) === answer)) {
-      text('quiz-feedback', quiz.wrongAnswer || 'Not quite. Try again.');
+      bumpRadar();
+      text('quiz-feedback', `${quiz.wrongAnswer || 'Not quite. Try again.'} ${mistakes} wrong ${mistakes === 1 ? 'answer' : 'answers'}.`);
       if (input.hidden) {
         choices.setAttribute('aria-invalid', 'true');
         choices.querySelector('input:checked')?.focus();

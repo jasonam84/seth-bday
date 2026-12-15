@@ -73,3 +73,18 @@ figcaption,.sound-note,.message-from,nav span{color:#eee;text-shadow:0 1px 4px #
 .quiz-choice:has(input:checked){border-color:white;background:#383838}
 .quiz-choice input{margin:0;width:18px;height:18px;accent-color:#fff;flex-shrink:0}
 .quiz-choice:focus-within{outline:2px solid white;outline-offset:2px}
+
+.quiz-radar{display:flex;align-items:center;gap:20px;padding-bottom:25px;margin-bottom:30px;border-bottom:1px solid #444}
+.radar-label{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.radar-count{font-size:12px;color:#aaa;margin-top:7px}
+.radar-level{display:flex;gap:5px;margin-top:12px}
+.radar-level i{width:19px;height:7px;background:#373737}
+.radar-level i.lit{background:#ff72be}
+.radar-screen{position:relative;width:80px;height:80px;border:1px solid #777;border-radius:50%;flex-shrink:0;overflow:hidden;background:radial-gradient(circle,transparent 0 22%,#ffffff20 23% 24%,transparent 25% 46%,#ffffff20 47% 48%,transparent 49% 70%,#ffffff20 71% 72%,transparent 73%),linear-gradient(90deg,transparent calc(50% - .5px),#ffffff25 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#ffffff25 50%,transparent calc(50% + .5px))}
+.radar-sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 295deg,#ff72be45 350deg,#ff72be 360deg);opacity:.25}
+.radar-dot{position:absolute;top:23%;right:26%;width:6px;height:6px;border-radius:50%;background:#ff72be;opacity:0}
+.radar-hit .radar-sweep{animation:radar-scan .8s ease-out}
+.radar-hit .radar-dot{animation:radar-blip .8s ease-out}
+@keyframes radar-scan{from{transform:rotate(0);opacity:1}to{transform:rotate(360deg);opacity:.25}}
+@keyframes radar-blip{0%,100%{opacity:0}25%,75%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.radar-hit .radar-sweep,.radar-hit .radar-dot{animation:none}.radar-hit .radar-dot{opacity:1}}
