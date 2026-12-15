@@ -331,6 +331,7 @@ function rainbows(misses){
 // Noninteractive stickers do not prevent the original button, link or quiz click.
 let lastStickerAt=-Infinity
 document.addEventListener('click',event=>{
+ if(!$('#gate').hidden||event.target.closest('#gate'))return
  if(event.detail===0)return
  const now=performance.now()
  if(now-lastStickerAt<60)return // A label may forward the same tap to its input.
